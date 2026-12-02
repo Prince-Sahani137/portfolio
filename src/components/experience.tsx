@@ -66,8 +66,8 @@ function Row({ item, defaultOpen }: { item: Experience; defaultOpen: boolean }) 
 export function ExperienceList({ items }: { items: Experience[] }) {
   return (
     <ul className="flex flex-col gap-3">
-      {items.map((item, i) => (
-        <Row key={item.org} item={item} defaultOpen={i === 0} />
+      {items.map((item) => (
+        <Row key={item.org} item={item} defaultOpen={false} />
       ))}
     </ul>
   );
