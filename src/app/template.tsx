@@ -39,7 +39,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
           order += 1;
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
+      // threshold 0: reveal as soon as any part enters. A ratio-based threshold breaks
+      // very tall single-column blocks (e.g. the mobile gallery), which can never reach
+      // the ratio and so stay invisible forever.
+      { rootMargin: "0px 0px -6% 0px", threshold: 0 },
     );
 
     let started = false;
