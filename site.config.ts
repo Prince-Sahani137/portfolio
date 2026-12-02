@@ -469,8 +469,8 @@ export const config: SiteConfig = {
 
   // ── 13. Effects ───────────────────────────────────────────────────────────
   effects: {
-    intro: true, // black boot screen on the first visit of a session
-    pageTransition: true, // text scrambles and your name is written when changing pages
+    intro: false, // black boot screen on the first visit of a session
+    pageTransition: false, // text scrambles and your name is written when changing pages
     hoverScramble: true, // hovering text scrambles it
     clickEffect: "none", // "none" | "spark" | "blackhole"
     grain: true, // film grain over the page

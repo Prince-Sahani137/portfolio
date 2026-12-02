@@ -69,6 +69,8 @@ export function PageFx() {
   useEffect(() => {
     const root = document.documentElement;
     if (!effects.intro || root.classList.contains("no-boot") || reducedMotion()) {
+      // The overlay is rendered during SSR; this effect removes it on mount when it must not run.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setBootActive(false);
       root.classList.remove("booting");
       return;
@@ -124,6 +126,8 @@ export function PageFx() {
   );
 
   useEffect(() => {
+    // No name-writing / text-scramble transition: pages navigate instantly.
+    if (!effects.pageTransition) return;
     if (firstPath.current) {
       firstPath.current = false;
       if (!bootRunning.current) scrambleIn(700);
