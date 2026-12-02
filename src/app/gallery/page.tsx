@@ -35,6 +35,7 @@ export default function GalleryPage() {
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
+                  decoding="async"
                   width={size?.width}
                   height={size?.height}
                   className="h-auto w-full"

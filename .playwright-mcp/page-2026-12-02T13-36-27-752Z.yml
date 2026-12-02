@@ -1,0 +1,114 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#content"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "[ Prince Sahani ]" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e8]:
+        - button "Interface sounds" [pressed] [ref=e9] [cursor=pointer]
+        - button "Toggle theme" [ref=e13] [cursor=pointer]
+    - navigation "Main" [ref=e17]:
+      - link "[ home ]" [ref=e18] [cursor=pointer]:
+        - /url: /
+        - text: "["
+        - generic "home" [ref=e19]
+        - text: "]"
+      - link "[ about ]" [ref=e20] [cursor=pointer]:
+        - /url: /about
+        - text: "["
+        - generic "about" [ref=e21]
+        - text: "]"
+      - link "[ stack ]" [ref=e22] [cursor=pointer]:
+        - /url: /#stack
+        - text: "["
+        - generic "stack" [ref=e23]
+        - text: "]"
+      - link "[ projects ]" [ref=e24] [cursor=pointer]:
+        - /url: /projects
+        - text: "["
+        - generic "projects" [ref=e25]
+        - text: "]"
+      - link "[ guestbook ]" [ref=e26] [cursor=pointer]:
+        - /url: /guestbook
+        - text: "["
+        - generic "guestbook" [ref=e27]
+        - text: "]"
+      - link "[ friends ]" [ref=e28] [cursor=pointer]:
+        - /url: /friends
+        - text: "["
+        - generic "friends" [ref=e29]
+        - text: "]"
+      - link "[ cats ]" [ref=e30] [cursor=pointer]:
+        - /url: /gallery
+        - text: "["
+        - generic "cats" [ref=e31]
+        - text: "]"
+  - generic [aria-hidden]:
+    - paragraph:
+      - generic: "[ Prince Sahani ]"
+  - main [ref=e40]:
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - heading "[ Cats ]" [level=1] [ref=e43]:
+          - text: "["
+          - generic "Cats" [ref=e44]
+          - text: "]"
+        - paragraph [ref=e45]: A small gallery of my cats and other animals. 🐈
+      - generic [ref=e46]: "[ 22 photos ]"
+    - generic [ref=e48]:
+      - figure "Baby rizzcar with rizz" [ref=e49]:
+        - img "Baby rizzcar with rizz" [ref=e50]
+      - figure "Baby rizzcar eeping" [ref=e52]:
+        - img "Baby rizzcar eeping" [ref=e53]
+      - figure "Rizzcar ah biting" [ref=e55]:
+        - img "Rizzcar ah biting" [ref=e56]
+      - figure "BIG ah rizzcar" [ref=e58]:
+        - img "BIG ah rizzcar" [ref=e59]
+      - figure "Rizzcar in a nest being a bird" [ref=e61]:
+        - img "Rizzcar in a nest being a bird" [ref=e62]
+      - figure "Lazy's lil car" [ref=e64]:
+        - img "Lazy's lil car" [ref=e65]
+      - figure "holy cute lil car" [ref=e67]:
+        - img "holy cute lil car" [ref=e68]
+      - figure "catto ying and yang" [ref=e70]:
+        - img "catto ying and yang" [ref=e71]
+      - figure "my car eeping peacefully unfortunately passed on 22 November 2026" [ref=e73]:
+        - img "my car eeping peacefully unfortunately passed on 22 November 2026" [ref=e74]
+      - figure "Ayush's ah car" [ref=e76]:
+        - img "Ayush's ah car" [ref=e77]
+      - figure "Mogging Rizzcar" [ref=e79]:
+        - img "Mogging Rizzcar" [ref=e80]
+      - figure "Vishal's catto" [ref=e82]:
+        - img "Vishal's catto" [ref=e83]
+      - figure "My car just after her rescue" [ref=e85]:
+        - img "My car just after her rescue" [ref=e86]
+      - figure "Vishal's car burrito" [ref=e88]:
+        - img "Vishal's car burrito" [ref=e89]
+      - figure "My old dog montey unfortunately he also passed away" [ref=e91]:
+        - img "My old dog montey unfortunately he also passed away" [ref=e92]
+      - figure "Him eating mithaii ah" [ref=e94]:
+        - img "Him eating mithaii ah" [ref=e95]
+      - figure "My catto loved my laptop </3" [ref=e97]:
+        - img "My catto loved my laptop </3" [ref=e98]
+      - figure "Found this cute lil ah mouse" [ref=e100]:
+        - img "Found this cute lil ah mouse" [ref=e101]
+      - figure "This catto visited me when i was in delhi" [ref=e103]:
+        - img "This catto visited me when i was in delhi" [ref=e104]
+      - figure "My catto just after rescue" [ref=e106]:
+        - img "My catto just after rescue" [ref=e107]
+      - figure "Wanted to buy this catto but too expensive" [ref=e109]:
+        - img "Wanted to buy this catto but too expensive" [ref=e110]
+      - figure "Holy lazy's catto family" [ref=e112]:
+        - img "Holy lazy's catto family" [ref=e113]
+  - contentinfo [ref=e115]:
+    - generic [ref=e117]:
+      - generic [ref=e118]:
+        - text: "[ Prince Sahani ]"
+        - generic [ref=e119]: © 2026
+      - generic [ref=e120]:
+        - button ">_ terminal" [ref=e121] [cursor=pointer]
+        - link "pixel fx by pixelfx" [ref=e122] [cursor=pointer]:
+          - /url: https://github.com/patch-gg/pixelfx
+        - generic [ref=e123]: Linux · Open Source · Forever
+  - alert [ref=e125]
