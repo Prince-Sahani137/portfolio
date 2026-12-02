@@ -1,0 +1,754 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace, "Apple Color Emoji",
+    "Segoe UI Emoji", "Noto Color Emoji";
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-space: var(--font-space-mono), var(--font-jetbrains), ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-canvas: var(--canvas);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* slightly smaller type scale: the whole site is sized in rem, so this shrinks everything a little */
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.12rem;
+  --text-xl: 1.28rem;
+  --text-2xl: 1.55rem;
+  --text-3xl: 1.9rem;
+  --text-4xl: 2.35rem;
+  --text-5xl: 2.9rem;
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-reverse: marquee 42s linear infinite reverse;
+}
+
+/* Light theme: warm paper + ink */
+:root {
+  color-scheme: light;
+
+  --background: #f3f2ed;
+  --canvas: #ecebe5;
+  --foreground: #0b0e0b;
+  --card: #f7f6f1;
+  --card-foreground: #0b0e0b;
+  --popover: #f7f6f1;
+  --popover-foreground: #0b0e0b;
+  --primary: #0b0e0b;
+  --primary-foreground: #f3f2ed;
+  --secondary: #e4e3dc;
+  --secondary-foreground: #0b0e0b;
+  --muted: #e2e1da;
+  --muted-foreground: #5a605a;
+  --accent: #e2e1da;
+  --accent-foreground: #0b0e0b;
+  --destructive: #d4001a;
+  --border: #00000029;
+  --input: #00000033;
+  --ring: #0b0e0b99;
+  --brand: #008a5c;
+  --line: #00000029;
+  --line-strong: #000000a6;
+}
+
+/* Dark theme (default): terminal black + phosphor green */
+.dark {
+  color-scheme: dark;
+
+  --background: #0a0b0a;
+  --canvas: #080908;
+  --foreground: #e8ece8;
+  --card: #0e100e;
+  --card-foreground: #e8ece8;
+  --popover: #0e100e;
+  --popover-foreground: #e8ece8;
+  --primary: #e8ece8;
+  --primary-foreground: #0a0b0a;
+  --secondary: #181b18;
+  --secondary-foreground: #e8ece8;
+  --muted: #171a17;
+  --muted-foreground: #98a098;
+  --accent: #181b18;
+  --accent-foreground: #e8ece8;
+  --destructive: #ff6568;
+  --border: #ffffff24;
+  --input: #ffffff33;
+  --ring: #ffffff80;
+  --brand: #19d99b;
+  --line: #ffffff26;
+  --line-strong: #ffffff9e;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-size: 87.5%;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    background-color: var(--canvas);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--brand) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 1px dashed var(--brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Hand-drawn underline used across the site */
+.scribble {
+  position: relative;
+  white-space: nowrap;
+}
+
+.scribble::after {
+  content: "";
+  position: absolute;
+  inset-inline: -0.1em;
+  bottom: -0.14em;
+  height: 0.3em;
+  background-color: var(--brand);
+  opacity: 0.75;
+  pointer-events: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.2C12 3.1 21 7.9 33 5.4S52 2.8 63 5.9s22-2.6 35-.4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.2C12 3.1 21 7.9 33 5.4S52 2.8 63 5.9s22-2.6 35-.4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Diagonal hatching used in dividers and frame rails */
+.stripe-band {
+  background-image: repeating-linear-gradient(
+    315deg,
+    color-mix(in oklab, var(--foreground) 9%, transparent) 0,
+    color-mix(in oklab, var(--foreground) 9%, transparent) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 9px 9px;
+}
+
+.stripe-rail {
+  background-image: repeating-linear-gradient(
+    315deg,
+    color-mix(in oklab, var(--border) 55%, transparent) 0,
+    color-mix(in oklab, var(--border) 55%, transparent) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 18px 18px;
+  background-attachment: fixed;
+}
+
+/* Infinite stack marquees */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-row {
+  animation: var(--animate-marquee);
+}
+
+.marquee-row[data-direction="reverse"] {
+  animation: var(--animate-marquee-reverse);
+}
+
+.marquee-track:hover .marquee-row {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Project preview nudge on hover */
+.corner-peek {
+  transform-origin: 0 0;
+  translate: var(--peek-x, 0) var(--peek-y, 0);
+  scale: var(--peek-scale, 1);
+  transition:
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .corner-peek,
+.group:focus-visible .corner-peek {
+  transition-duration: 0.5s;
+  translate: 0;
+  scale: 1;
+}
+
+/* Heatmap cells */
+.heat-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background-color: var(--muted);
+}
+
+/* Slightly nicer scrollbars */
+@supports (scrollbar-width: thin) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent)
+      transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────────── Motion & interaction layer ───────────── */
+
+/* Page enter transition (src/app/template.tsx re-mounts on every navigation) */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-shell {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal: the hidden state only exists under html.rv (set by an inline script in the
+   layout when the visitor has not asked for reduced motion). */
+.rv .page-shell main > *,
+.rv [data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.rv .page-shell main > *:not(.is-revealed),
+.rv [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Cards: pointer spotlight + tilt + lift */
+.spotlight {
+  position: relative;
+}
+
+.spotlight {
+  position: relative;
+}
+
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.3s,
+    box-shadow 0.3s;
+  will-change: transform;
+}
+
+.lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--brand) 40%, var(--border));
+}
+
+/* Terminal */
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes term-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.term-window {
+  animation: term-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.term-backdrop {
+  animation: term-fade 0.2s ease-out both;
+}
+
+@media (hover: none) {
+  .tilt {
+    transform: none;
+  }
+}
+
+/* ───────────── Cyber-terminal theme ───────────── */
+
+/* Square corners everywhere except things that are meant to be round */
+[class*="rounded"]:not(.rounded-full) {
+  border-radius: 0 !important;
+}
+
+/* Film grain + CRT scanlines (toggle in site.config.ts) */
+body.fx-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body.fx-scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.16) 0,
+    rgb(0 0 0 / 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.35;
+}
+
+:root:not(.dark) body.fx-scanlines::before {
+  opacity: 0.08;
+}
+
+:root:not(.dark) body.fx-grain::after {
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+}
+
+/* Boxes, hatching, brackets */
+.box {
+  border: 1px solid var(--line-strong);
+  background: color-mix(in oklab, var(--background) 88%, transparent);
+}
+
+.box-soft {
+  border: 1px solid var(--line);
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--foreground) 24%, transparent) 0,
+    color-mix(in oklab, var(--foreground) 24%, transparent) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+.hatch-band {
+  height: 14px;
+  border-block: 1px solid var(--line);
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 2.4vw, 32px);
+}
+
+/* Blinking green block, `>_` cursor */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret 1.05s steps(1) infinite;
+}
+
+.cursor-block {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 0.35em;
+  vertical-align: -0.05em;
+  background: var(--brand);
+  animation: caret 1.05s steps(1) infinite;
+}
+
+/* Typewriter reveal (pure CSS: the text is always in the HTML) */
+@keyframes typing {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.type-in {
+  display: inline-block;
+  animation: typing 1.5s steps(38, end) 0.35s both;
+}
+
+/* Glitch on hover (React Bits-style) */
+@keyframes glitch {
+  0% {
+    text-shadow: 2px 0 #ff2a6d, -2px 0 #05d9e8;
+    transform: translate(0);
+  }
+  25% {
+    text-shadow: -2px 0 #ff2a6d, 2px 0 #05d9e8;
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    text-shadow: 2px 1px #ff2a6d, -2px -1px #05d9e8;
+    transform: translate(1px, 0);
+  }
+  75% {
+    text-shadow: -1px 0 #ff2a6d, 1px 0 #05d9e8;
+    transform: translate(0, -1px);
+  }
+  100% {
+    text-shadow: none;
+    transform: translate(0);
+  }
+}
+
+.glitch:hover {
+  animation: glitch 0.32s steps(1) 1;
+}
+
+/* Framed avatar with corner brackets */
+.frame-corners {
+  --c: var(--foreground);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 18px no-repeat;
+}
+
+/* Black & white print look for the avatar (colour comes back on hover) */
+.halftone img {
+  filter: grayscale(1) contrast(1.3) brightness(0.95);
+  transition: filter 0.45s ease;
+}
+
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgb(0 0 0 / 0.55) 0.9px, transparent 1.4px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.22) 0, rgb(0 0 0 / 0.22) 1px, transparent 1px, transparent 3px);
+  background-size: 3px 3px, 100% 3px;
+  mix-blend-mode: multiply;
+  transition: opacity 0.45s ease;
+}
+
+.halftone:hover img,
+.halftone:focus-visible img {
+  filter: none;
+}
+
+.halftone:hover::after,
+.halftone:focus-visible::after {
+  opacity: 0;
+}
+
+/* Home page grid (24 columns so the mockup proportions hold) */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-grid > * {
+  grid-column: span 24;
+  min-width: 0;
+}
+
+.hg-stack { order: 1; }
+.hg-commits { order: 2; }
+.hg-about { order: 3; }
+.hg-exp { order: 4; }
+.hg-friends { order: 5; }
+
+@media (min-width: 768px) {
+  .hg-commits { grid-column: span 14; }
+  .hg-about { grid-column: span 10; }
+}
+
+@media (min-width: 1024px) {
+  .hg-stack { grid-column: span 10; order: 1; }
+  .hg-about { grid-column: span 5; order: 2; }
+  .hg-exp { grid-column: span 9; order: 3; }
+  .hg-commits { grid-column: span 13; order: 4; }
+  .hg-friends { grid-column: span 11; order: 5; }
+  .home-grid.no-friends .hg-commits { grid-column: span 24; }
+}
+
+/* Black-hole click needs a big canvas: keep the page above it clickable */
+.term-caret::after {
+  content: "_";
+  margin-left: 2px;
+  color: var(--brand);
+  animation: caret 1.05s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-in,
+  .caret,
+  .cursor-block,
+  .glitch:hover {
+    animation: none;
+  }
+}
+
+/* Equalizer bars on the featured music project */
+@keyframes eq {
+  0%, 100% { height: 18%; }
+  50% { height: 100%; }
+}
+
+.eq-bar {
+  height: 40%;
+  animation: eq 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar { animation: none; }
+}
+
+/* ───────────── Intro screen + page transition overlay ───────────── */
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050605;
+  color: #e8ece8;
+  font-family: var(--font-mono);
+  animation: boot-failsafe 0.01s 9s forwards;
+}
+
+@keyframes boot-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+html.no-boot .boot-overlay {
+  display: none;
+}
+
+.boot-overlay.boot-exit {
+  pointer-events: none;
+  animation: boot-wipe 0.62s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+@keyframes boot-wipe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+.boot-line {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 0.3s steps(30, end) both;
+}
+
+.boot-bar {
+  height: 2px;
+  width: 100%;
+  background: rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+
+.boot-bar > span {
+  display: block;
+  height: 100%;
+  background: #19d99b;
+  animation: boot-progress 2.7s cubic-bezier(0.3, 0.1, 0.3, 1) forwards;
+}
+
+@keyframes boot-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* typing animation waits for the intro */
+html.booting .type-in {
+  animation-delay: 3s;
+}
+
+.pt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050605;
+  color: #e8ece8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.pt-overlay.on {
+  opacity: 0.96;
+  pointer-events: auto;
+}
+
+/* Stack pills: pop in one by one, then a colour wave runs through them */
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pill-wave {
+  0%,
+  9%,
+  100% {
+    border-color: var(--line-strong);
+    color: inherit;
+  }
+  4.5% {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+}
+
+.rv [data-reveal]:not(.is-revealed) .stack-pill {
+  opacity: 0;
+}
+
+.stack-pill {
+  animation:
+    pill-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+    pill-wave 9s linear infinite;
+  animation-delay: calc(var(--i, 0) * 45ms + 250ms), calc(var(--i, 0) * 160ms + 2.5s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-pill {
+    animation: none;
+  }
+}
