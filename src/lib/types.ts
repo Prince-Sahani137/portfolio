@@ -109,7 +109,7 @@ export type SiteConfig = {
     /** show the real-time Moon around the globe */
     moon: boolean;
   };
-  stack: { title: string; subtitle: string; items: StackItem[]; terminal: { lines: string[] } };
+  stack: { title: string; subtitle: string; items: StackItem[] };
   about: { title: string; text: string; signature: string };
   experienceTitle: string;
   experience: Experience[];

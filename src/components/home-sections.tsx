@@ -3,7 +3,6 @@ import { BracketHeading } from "./bracket-heading";
 import { ExperienceList } from "./experience";
 import { FriendCard } from "./friends";
 import { Heatmap } from "./heatmap";
-import { TypedTerminal } from "./typed-terminal";
 import { Icon, StackIcon } from "./icons";
 import {
   about,
@@ -40,9 +39,6 @@ export function StackBox() {
             </li>
           ))}
         </ul>
-      </div>
-      <div className="mt-auto">
-        <TypedTerminal lines={stack.terminal.lines} />
       </div>
     </section>
   );

@@ -80,17 +80,6 @@ export const config: SiteConfig = {
   stack: {
     title: "Stack",
     subtitle: "The tools I reach for, from the terminal to the tiny screen.",
-    // Typed one after another in the little terminal inside the Stack box
-    terminal: {
-      lines: [
-        "$ build --dream",
-        "Building something cool...",
-        "$ docker compose up -d",
-        "$ git commit -m \"ship it\"",
-        "$ tailscale serve status",
-        "$ ollama run agent",
-      ],
-    },
     items: [
       { name: "Linux", icon: "linux" },
       { name: "HTML", icon: "html5" },
