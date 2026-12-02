@@ -58,7 +58,6 @@ export const config: SiteConfig = {
   avatars: [
     { src: "/avatars/pfp-1.webp", alt: "Prince Sahani" },
     { src: "/avatars/pfp-2.webp", alt: "Prince Sahani, illustrated avatar" },
-    { src: "/avatars/pfp-3.webp", alt: "Prince Sahani wearing sunglasses" },
     { src: "/avatars/pfp-4.webp", alt: "Prince Sahani, anime-style avatar" },
   ],
   // "halftone" = black & white print look (full colour on hover). "original" = untouched.
