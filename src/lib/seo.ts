@@ -73,7 +73,6 @@ export function siteJsonLd() {
         jobTitle: site.role,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Mau",
           addressRegion: "Uttar Pradesh",
           addressCountry: "IN",
         },
@@ -117,7 +116,7 @@ export function llmsText(): string {
     "",
     "## Pages",
     "",
-    `- [Home](${siteUrl}/): overview, experience, education, projects, stack`,
+    `- [Home](${siteUrl}/): overview, experience, projects, stack`,
     `- [About](${siteUrl}/about): background, what he is working on now, and how to get in touch`,
     `- [Projects](${siteUrl}/projects): software and hardware projects he has built`,
     `- [Guestbook](${siteUrl}/guestbook): a public guestbook for visitors`,
@@ -133,10 +132,9 @@ export function llmsText(): string {
     "",
     ...experience.map((e) => `- ${e.role}, ${e.org} (${e.end ? `${e.start} – ${e.end}` : e.start})`),
     "",
-    "## Education",
-    "",
-    ...education.map((e) => `- ${e.school}: ${e.program} (${e.period})`),
-    "",
+    ...(education.length > 0
+      ? ["## Education", "", ...education.map((e) => `- ${e.school}: ${e.program} (${e.period})`), ""]
+      : []),
     "## Links",
     "",
     `- Website: ${siteUrl}`,

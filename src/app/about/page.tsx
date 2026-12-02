@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   title: "About",
   path: "/about",
   description:
-    "About Prince Sahani — a 19-year-old student and self-taught developer from Mau, Uttar Pradesh who builds agentic AI tools, home-lab projects and embedded devices.",
+    "About Prince Sahani — a 19-year-old student and self-taught developer from India who builds agentic AI tools, home-lab projects and embedded devices.",
 });
 
 const socialIcons: Record<string, IconName> = {
@@ -51,8 +51,8 @@ export default function AboutPage() {
         <div className="relative z-10 flex flex-col gap-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
           <p>
             I&apos;m Prince, a 19-year-old student and{" "}
-            <span className="scribble">self-taught</span> developer from Mau,
-            Uttar Pradesh. I got into tech by breaking my own Linux installs and
+            <span className="scribble">self-taught</span> developer from India.
+            I got into tech by breaking my own Linux installs and
             stayed because there is nothing quite like watching something you
             built actually work.
           </p>
@@ -176,45 +176,47 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <SectionHeading title="Education" />
-          <div className="flex flex-col gap-6">
-            {education.map((item) => (
-              <div key={item.school} className="flex items-start gap-2.5">
-                <span
-                  className={`relative mt-0.5 flex size-7 flex-none items-center justify-center overflow-hidden rounded-full border border-border bg-gradient-to-br ${item.logoTone} text-[10px] font-semibold text-white shadow ring-2 ring-border md:size-9`}
-                >
-                  {item.logoImage ? (
-                    <Image
-                      src={item.logoImage}
-                      alt=""
-                      fill
-                      sizes="36px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    item.logo
-                  )}
-                </span>
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold leading-snug">
-                      {item.school}
-                    </span>
-                    <span className="text-[11px] tabular-nums text-muted-foreground/50">
-                      {item.period}
+      {education.length > 0 ? (
+        <section id="education">
+          <div className="flex min-h-0 flex-col gap-y-6">
+            <SectionHeading title="Education" />
+            <div className="flex flex-col gap-6">
+              {education.map((item) => (
+                <div key={item.school} className="flex items-start gap-2.5">
+                  <span
+                    className={`relative mt-0.5 flex size-7 flex-none items-center justify-center overflow-hidden rounded-full border border-border bg-gradient-to-br ${item.logoTone} text-[10px] font-semibold text-white shadow ring-2 ring-border md:size-9`}
+                  >
+                    {item.logoImage ? (
+                      <Image
+                        src={item.logoImage}
+                        alt=""
+                        fill
+                        sizes="36px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      item.logo
+                    )}
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold leading-snug">
+                        {item.school}
+                      </span>
+                      <span className="text-[11px] tabular-nums text-muted-foreground/50">
+                        {item.period}
+                      </span>
+                    </div>
+                    <span className="text-xs text-muted-foreground">
+                      {item.program} · {item.note}
                     </span>
                   </div>
-                  <span className="text-xs text-muted-foreground">
-                    {item.program} · {item.note}
-                  </span>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section id="guestbook-cta">
         <div className="spotlight flex flex-col items-start gap-3 rounded-xl border border-border bg-card/40 p-5 sm:flex-row sm:items-center sm:justify-between">

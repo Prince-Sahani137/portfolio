@@ -44,7 +44,6 @@ export const metadata: Metadata = {
     "agentic AI",
     "Linux",
     "Python",
-    "Mau",
     "Uttar Pradesh",
   ],
   openGraph: {

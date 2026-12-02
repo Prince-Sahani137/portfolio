@@ -14,7 +14,7 @@ import type { SiteConfig } from "./src/lib/types";
 const github = { handle: "Prince-Sahani137", url: "https://github.com/Prince-Sahani137" };
 const instagram = { handle: "@prince_sahani137", url: "https://www.instagram.com/prince_sahani137" };
 const email = "contact@princesahani.site";
-const location = "Mau, Uttar Pradesh, India";
+const location = "India";
 
 export const config: SiteConfig = {
   // ── 1. You ────────────────────────────────────────────────────────────────
@@ -31,10 +31,10 @@ export const config: SiteConfig = {
     updated: "2026-12-01",
     // Used by Google / AI assistants / link previews:
     description:
-      "Prince Sahani is a 19-year-old student and self-taught developer from Mau, Uttar Pradesh. He builds agentic AI tools, home-lab projects and embedded devices.",
+      "Prince Sahani is a 19-year-old student and self-taught developer from India. He builds agentic AI tools, home-lab projects and embedded devices.",
     // The paragraph under your name. One entry = one line.
     intro: [
-      "__Student__ and self-taught __developer__ from Mau, Uttar Pradesh.",
+      "__Student__ and self-taught __developer__ from India.",
       "I love __home-labbing__, building things and poking at the codebase.",
       "Currently in 12th standard, learning by shipping — most recently [**TailDeck**](/projects/taildeck) and [**StickChat**](/projects/m5stickchat).",
     ],
@@ -68,7 +68,7 @@ export const config: SiteConfig = {
   globe: {
     enabled: true,
     caption: "build · learn · grow",
-    city: "Mau, India",
+    city: "India",
     timezone: "Asia/Kolkata", // any IANA timezone name
     timezoneLabel: "IST",
     lat: 25.94, // where the pin sits on the globe
@@ -165,27 +165,8 @@ export const config: SiteConfig = {
     },
   ],
 
-  // Shown on the About page.
-  education: [
-    {
-      school: "Amrit Public School",
-      program: "Class 12 · Science",
-      period: "Pursuing",
-      note: "Currently in 12th standard, Mau, Uttar Pradesh",
-      logo: "AP",
-      logoTone: "from-amber-500 to-orange-600",
-      logoImage: "/logos/amrit-public-school.webp",
-    },
-    {
-      school: "Dawn Washco School",
-      program: "Schooling",
-      period: "Completed",
-      note: "Mau, Uttar Pradesh",
-      logo: "DW",
-      logoTone: "from-violet-500 to-fuchsia-600",
-      logoImage: "/logos/dawn-washco-school.webp",
-    },
-  ],
+  // Shown on the About page. Empty list = the section is hidden everywhere.
+  education: [],
 
   // ── 7. Projects ───────────────────────────────────────────────────────────
   // `featured: true` makes it the big card at the top (use it on one project).
@@ -428,7 +409,7 @@ export const config: SiteConfig = {
 
   // ── 11. About page extras ─────────────────────────────────────────────────
   nowItems: [
-    "Finished 12th standard at Amrit Public School, Mau",
+    "Finished 12th standard at Amrit Public School",
     "Building agentic AI tools and local-model workflows with Ollama",
     "Growing my home lab: Ubuntu, Docker, Tailscale and Cloudflare",
     "Shipping small projects to learn faster — like TailDeck and StickChat",
