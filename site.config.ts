@@ -56,7 +56,6 @@ export const config: SiteConfig = {
 
   // Click your avatar to cycle through these. Put the files in public/avatars/.
   avatars: [
-    { src: "/avatars/pfp-1.webp", alt: "Prince Sahani" },
     { src: "/avatars/pfp-2.webp", alt: "Prince Sahani, illustrated avatar" },
     { src: "/avatars/pfp-4.webp", alt: "Prince Sahani, anime-style avatar" },
   ],
