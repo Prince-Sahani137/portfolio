@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prince Sahani — Student &amp; Developer</title>
+  <meta name="description" content="Prince Sahani — 19 y/o student & developer from Mau, India. A scroll-driven portfolio edit inspired by anime edits: agentic AI, self-hosted Linux, embedded devices.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-style='italic' font-weight='900' text-anchor='middle' fill='%23e3261d'%3Eo%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+  <!-- ── shared svg defs (filters + shapes) ─────────────────────────── -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="soft4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="soft10" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+      <filter id="soft16" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+      <path id="leaf" d="M0 0 C 34 -38, 106 -48, 152 -12 C 112 22, 38 30, 0 0 Z" fill="currentColor"/>
+      <path id="pet" d="M0 0 C -15 -12, -17 -35, 0 -48 C 17 -35, 15 -12, 0 0 Z" fill="currentColor"/>
+      <g id="bloom">
+        <use href="#pet"/>
+        <use href="#pet" transform="rotate(72)"/>
+        <use href="#pet" transform="rotate(144)"/>
+        <use href="#pet" transform="rotate(216)"/>
+        <use href="#pet" transform="rotate(288)"/>
+        <circle r="8" fill="#f59e0b"/>
+      </g>
+      <g id="blossom">
+        <use href="#pet" transform="scale(.58)"/>
+        <use href="#pet" transform="rotate(72) scale(.58)"/>
+        <use href="#pet" transform="rotate(144) scale(.58)"/>
+        <use href="#pet" transform="rotate(216) scale(.58)"/>
+        <use href="#pet" transform="rotate(288) scale(.58)"/>
+        <circle r="4.5" fill="#ffe6a8"/>
+      </g>
+      <g id="cloud1">
+        <g filter="url(#soft10)" fill="#ffffff">
+          <ellipse cx="140" cy="190" rx="130" ry="58"/>
+          <ellipse cx="290" cy="150" rx="165" ry="92"/>
+          <ellipse cx="450" cy="185" rx="145" ry="64"/>
+          <ellipse cx="575" cy="205" rx="90" ry="38"/>
+        </g>
+        <g filter="url(#soft4)" fill="#ffffff" opacity=".9">
+          <ellipse cx="230" cy="128" rx="62" ry="40"/>
+          <ellipse cx="385" cy="106" rx="82" ry="52"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ── fixed chrome ────────────────────────────────────────────────── -->
+  <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" data-scroll><span class="brand__name">Prince Sahani</span><span class="brand__mark" aria-hidden="true">♡</span></a>
+    <nav class="nav" aria-label="Chapters">
+      <a href="#about" data-nav data-scroll>about</a>
+      <a href="#stack" data-nav data-scroll>stack</a>
+      <a href="#work" data-nav data-scroll>work</a>
+      <a href="#journey" data-nav data-scroll>journey</a>
+      <a href="#friends" data-nav data-scroll>friends</a>
+      <a href="#cats" data-nav data-scroll>cats</a>
+      <a href="#contact" data-nav data-scroll>contact</a>
+      <a href="#guestbook" data-nav data-scroll>guestbook</a>
+    </nav>
+  </header>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail__num" id="railNum">01</span>
+    <span class="rail__line"><i id="railFill"></i></span>
+    <span class="rail__total">10</span>
+  </aside>
+
+  <div class="chapter" aria-hidden="true"><span id="chapterLabel">01 — hey</span></div>
+
+  <main id="top">
+
+    <!-- ══ 01 · OH ═══════════════════════════════════════════════════ -->
+    <section class="scene scene--intro" id="oh" data-scene data-name="hey" data-chapter="01" aria-label="Opening">
+      <video class="intro__video" src="assets/video/sunset.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <div class="intro">
+        <p class="intro__oh" aria-hidden="true">Hey, you.</p>
+        <h1 class="sr-only">Prince Sahani — portfolio</h1>
+        <p class="intro__credit">portfolio of <b>Prince Sahani</b></p>
+        <p class="intro__hint">scroll to explore <span class="intro__arrow" aria-hidden="true">↓</span></p>
+      </div>
+    </section>
+
+    <!-- ══ 02 · SKY — hero ═══════════════════════════════════════════ -->
+    <section class="scene scene--sky" id="hero" data-scene data-pin data-name="sky" data-chapter="02" style="--len: 210vh" aria-label="Introduction">
+      <div class="pin">
+        <div class="stage stage--sky" data-tilt>
+          <div class="stage__inner">
+
+            <div class="sky-base" data-par="0,26,0,-160" data-scale="1.12"></div>
+            <div class="sun" data-par="0,18,0,-90"></div>
+
+            <div class="clouds clouds--a" data-par="-50,70,0,-110">
+              <svg class="cloud-svg cloud-svg--drift" viewBox="0 0 700 300" aria-hidden="true"><use href="#cloud1"/></svg>
+            </div>
+            <div class="clouds clouds--b" data-par="60,110,0,-50">
+              <svg class="cloud-svg cloud-svg--flip cloud-svg--drift2" viewBox="0 0 700 300" aria-hidden="true"><use href="#cloud1"/></svg>
+            </div>
+            <div class="clouds clouds--c" data-par="-20,150,0,10">
+              <svg class="cloud-svg cloud-svg--drift3" viewBox="0 0 700 300" aria-hidden="true"><use href="#cloud1"/></svg>
+            </div>
+
+            <div class="hero__script script" data-par="10,0,4,70" aria-hidden="true">from the start ♡</div>
+
+            <div class="hero__content" data-par="0,-34,0,50">
+              <p class="hero__kicker"><span>Prince Sahani</span><i>·</i><span>19 y/o student &amp; developer</span><i>·</i><span>Mau, India</span></p>
+              <h1 class="hero__title kinetic" data-kinetic="-0.5,-0.1">A country mouse,<br>building for the <em>city.</em></h1>
+              <p class="hero__sub" data-rv="0.34,0.44">Self-taught developer making <em>agentic AI tools</em>, <em>home-lab infrastructure</em> and <em>tiny embedded devices</em> — learning by breaking things, then fixing them.</p>
+              <p class="hero__cta" data-rv="0.42,0.5"><a class="btn" href="#work" data-scroll><span>see the work</span><span aria-hidden="true">↘</span></a></p>
+            </div>
+
+            <div class="sky__flowers sky__flowers--l" data-par="-36,0,-2,0">
+              <svg viewBox="0 0 640 460" aria-hidden="true">
+                <g class="sway">
+                  <use href="#leaf" color="#356f33" transform="translate(10,450) rotate(-58) scale(1.75)"/>
+                  <use href="#leaf" color="#4a8a3c" transform="translate(50,470) rotate(-18) scale(1.55)"/>
+                  <use href="#leaf" color="#2f6330" transform="translate(300,470) rotate(-120) scale(1.5)"/>
+                  <use href="#leaf" color="#5a9a45" transform="translate(150,450) rotate(-88) scale(1.35)"/>
+                  <use href="#leaf" color="#3f7d3a" transform="translate(380,480) rotate(-150) scale(1.3)"/>
+                  <use href="#leaf" color="#6aa84f" transform="translate(500,500) rotate(-105) scale(1.1)"/>
+                  <use href="#leaf" color="#417f38" transform="translate(560,510) rotate(-65) scale(1.05)"/>
+                  <use href="#leaf" color="#4f9141" transform="translate(80,470) rotate(-35) scale(1.2)"/>
+                  <use href="#bloom" color="#ffd23f" transform="translate(160,350) rotate(8) scale(1.55)"/>
+                  <use href="#bloom" color="#ffe066" transform="translate(290,410) rotate(26) scale(1.15)"/>
+                  <use href="#bloom" color="#ffc61a" transform="translate(70,420) rotate(-12) scale(1.05)"/>
+                  <use href="#bloom" color="#ffe066" transform="translate(430,436) rotate(40) scale(.95)"/>
+                  <use href="#bloom" color="#ffd23f" transform="translate(540,455) rotate(-6) scale(.8)"/>
+                  <use href="#bloom" color="#fff3b0" transform="translate(250,300) rotate(18) scale(.7)"/>
+                  <use href="#bloom" color="#ffd23f" transform="translate(600,420) rotate(-20) scale(.9)"/>
+                  <use href="#bloom" color="#ffe066" transform="translate(360,370) rotate(-32) scale(.65)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="sky__flowers sky__flowers--r" data-par="36,0,2,0">
+              <svg viewBox="0 0 640 460" aria-hidden="true">
+                <g class="sway sway--late">
+                  <use href="#leaf" color="#2f6330" transform="translate(620,460) rotate(-130) scale(1.7)"/>
+                  <use href="#leaf" color="#4a8a3c" transform="translate(570,480) rotate(-170) scale(1.5)"/>
+                  <use href="#leaf" color="#356f33" transform="translate(330,480) rotate(-60) scale(1.45)"/>
+                  <use href="#leaf" color="#5a9a45" transform="translate(470,460) rotate(-96) scale(1.3)"/>
+                  <use href="#leaf" color="#3f7d3a" transform="translate(160,500) rotate(-28) scale(1.1)"/>
+                  <use href="#leaf" color="#6aa84f" transform="translate(60,510) rotate(-82) scale(1)"/>
+                  <use href="#bloom" color="#ffe066" transform="translate(480,356) rotate(-10) scale(1.5)"/>
+                  <use href="#bloom" color="#ffd23f" transform="translate(340,420) rotate(-24) scale(1.1)"/>
+                  <use href="#bloom" color="#ffc61a" transform="translate(590,430) rotate(14) scale(1.05)"/>
+                  <use href="#bloom" color="#ffe066" transform="translate(200,444) rotate(-40) scale(.9)"/>
+                  <use href="#bloom" color="#ffd23f" transform="translate(90,452) rotate(8) scale(.8)"/>
+                  <use href="#bloom" color="#fff3b0" transform="translate(380,310) rotate(-16) scale(.65)"/>
+                  <use href="#bloom" color="#ffd23f" transform="translate(560,400) rotate(22) scale(.85)"/>
+                </g>
+              </svg>
+            </div>
+
+            <figure class="polaroid hero__polaroid" data-par="55,0,-4,0" style="--base-rot: 5deg">
+              <div class="polaroid__img"><img src="assets/img/flower-portrait.png" alt="Painted portrait of a girl holding a daisy" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%"></div>
+              <figcaption>daisy</figcaption>
+            </figure>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 03 · CAFÉ — about ═════════════════════════════════════════ -->
+    <section class="scene scene--cafe" id="about" data-scene data-pin data-name="about" data-chapter="03" style="--len: 220vh" aria-label="About">
+      <div class="pin">
+        <div class="stage stage--cafe" data-tilt>
+          <div class="stage__inner">
+
+            <div class="cafe__bg" data-par="0,30,0,-150" data-scale="1.08"></div>
+            <div class="cafe__glow" data-par="0,20,0,-90"></div>
+
+            <div class="cafe__shadows" data-par="30,60,0,-70" aria-hidden="true">
+              <svg viewBox="0 0 700 700">
+                <g filter="url(#soft10)" opacity=".5">
+                  <use href="#leaf" color="#c9a878" transform="translate(80,60) rotate(28) scale(2.2)"/>
+                  <use href="#leaf" color="#c29c6a" transform="translate(260,20) rotate(52) scale(1.9)"/>
+                  <use href="#leaf" color="#cfae80" transform="translate(420,90) rotate(12) scale(2)"/>
+                  <use href="#leaf" color="#c29c6a" transform="translate(120,240) rotate(70) scale(1.5)"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="cafe__counter" aria-hidden="true" data-par="0,40,0,30"></div>
+
+            <div class="cafe__plant" data-par="26,90,0,150" aria-hidden="true">
+              <svg viewBox="0 0 300 420">
+                <use href="#leaf" color="#356f33" transform="translate(150,300) rotate(-142) scale(1.1)"/>
+                <use href="#leaf" color="#2f6330" transform="translate(150,300) rotate(-118) scale(1.28)"/>
+                <use href="#leaf" color="#4a8a3c" transform="translate(150,300) rotate(-92) scale(1.42)"/>
+                <use href="#leaf" color="#5a9a45" transform="translate(150,300) rotate(-62) scale(1.3)"/>
+                <use href="#leaf" color="#3f7d3a" transform="translate(150,300) rotate(-36) scale(1.08)"/>
+                <use href="#leaf" color="#6aa84f" transform="translate(150,300) rotate(-18) scale(.9)"/>
+                <path d="M150 304 C 146 250, 152 190, 150 126" fill="none" stroke="#3f7d3a" stroke-width="6" stroke-linecap="round"/>
+                <path d="M92 300 L208 300 L192 400 L108 400 Z" fill="#b96a45"/>
+                <path d="M92 300 L112 400 L126 400 L108 300 Z" fill="#a05837" opacity=".55"/>
+                <rect x="82" y="286" width="136" height="22" rx="9" fill="#c97a52"/>
+              </svg>
+            </div>
+
+            <div class="cafe__note cafe__note--one script" data-par="-40,0,-3,110" aria-hidden="true">
+              she's so perfect ♡
+              <svg class="note__arrow" viewBox="0 0 150 90">
+                <path d="M6 14 C 46 4, 96 18, 124 58" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M100 54 L 128 64 L 122 36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <small>(about me, actually)</small>
+              
+            </div>
+
+            <div class="cafe__note cafe__note--two marker" data-par="44,0,2,130" aria-hidden="true">
+              blah blah blah
+              <svg class="note__squiggle" viewBox="0 0 200 16">
+                <path d="M4 10 C 30 2, 48 14, 74 7 S 122 2, 146 10 S 182 6, 196 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="cafe__center" data-par="0,-24,0,40">
+              <article class="about-card">
+                <p class="eyebrow script">sit down, the coffee's on me ♡</p>
+                <h2 class="about-card__title">Hi, I'm <em>Prince</em>.</h2>
+                <p class="about-card__lead">I'm a 19-year-old student and self-taught developer from Mau, Uttar Pradesh. I build <em>agentic AI tools</em>, self-hosted <em>home-lab projects</em> and tiny <em>embedded devices</em> — and I learn fastest by breaking things, then fixing them.</p>
+
+                <ul class="stats">
+                  <li><b>19</b><span>years old</span></li>
+                  <li><b>12th</b><span>science · pursuing</span></li>
+                  <li><b>Mau</b><span>Uttar Pradesh, IN</span></li>
+                  <li><b>self-taught</b><span>since forever</span></li>
+                </ul>
+
+                <div class="about-card__now">
+                  <h3 class="label">right now</h3>
+                  <ul class="now">
+                    <li>Finishing 12th standard</li>
+                    <li>Building agentic AI tools &amp; local-model workflows with Ollama</li>
+                    <li>Growing my home lab: Ubuntu, Docker, Tailscale &amp; Cloudflare</li>
+                    <li>Shipping small projects to learn faster — most recently PalmForge &amp; Kelmis</li>
+                  </ul>
+                </div>
+
+                <p class="about-card__links">
+                  <a href="https://github.com/Prince-Sahani137" target="_blank" rel="noopener noreferrer">github ↗</a>
+                  <a href="https://www.instagram.com/prince_sahani137" target="_blank" rel="noopener noreferrer">instagram ↗</a>
+                  <a href="mailto:contact@princesahani.site">email ↗</a>
+                </p>
+              </article>
+            </div>
+
+            <div class="cafe__cup" data-par="-22,104,0,160" aria-hidden="true">
+              <svg viewBox="0 0 320 280" fill="none">
+                <defs>
+                  <linearGradient id="cupBody" x1="0" x2="1"><stop offset="0" stop-color="#d9c9b0"/><stop offset=".28" stop-color="#fffaf0"/><stop offset=".62" stop-color="#f4ead9"/><stop offset="1" stop-color="#bfa98a"/></linearGradient>
+                  <linearGradient id="saucer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#cdb99a"/></linearGradient>
+                  <radialGradient id="crema"><stop stop-color="#c88a52"/><stop offset=".7" stop-color="#8a4f27"/><stop offset="1" stop-color="#4d2611"/></radialGradient>
+                  <radialGradient id="shade"><stop stop-color="#3c1e08" stop-opacity=".45"/><stop offset="1" stop-color="#3c1e08" stop-opacity="0"/></radialGradient>
+                </defs>
+                <ellipse cx="166" cy="246" rx="150" ry="30" fill="url(#shade)"/>
+                <ellipse cx="150" cy="228" rx="132" ry="34" fill="url(#saucer)"/>
+                <ellipse cx="150" cy="224" rx="122" ry="28" fill="#f8f0e1"/>
+                <ellipse cx="150" cy="229" rx="78" ry="17" fill="url(#shade)"/>
+                <path d="M222 132C286 118 282 196 208 198" stroke="#bfa98a" stroke-width="22" stroke-linecap="round"/>
+                <path d="M222 130C282 118 278 190 208 195" stroke="#f6eddd" stroke-width="14" stroke-linecap="round"/>
+                <path d="M66 112C68 180 92 232 150 232S232 180 234 112Z" fill="url(#cupBody)"/>
+                <path d="M84 138C90 176 102 201 118 214" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+                <ellipse cx="150" cy="112" rx="84" ry="25" fill="#fffaf0" stroke="#cbb597" stroke-width="1.5"/>
+                <ellipse cx="150" cy="113" rx="75" ry="19" fill="#e4d5bc"/>
+                <ellipse cx="150" cy="116" rx="72" ry="16" fill="url(#crema)"/>
+                <g fill="#f3dcb8" opacity=".92">
+                  <path d="M150 129C128 122 112 116 120 110C129 104 143 108 150 112C157 108 171 104 180 110C188 116 172 122 150 129Z"/>
+                  <ellipse cx="150" cy="108" rx="17" ry="3.5"/><ellipse cx="150" cy="103.5" rx="10" ry="2.5"/>
+                </g>
+                <path d="M150 101V128" stroke="#9a5c30" stroke-width="1.5"/>
+                <g class="steam" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75" filter="url(#soft4)">
+                  <path class="s1" d="M122 90C104 70 140 54 120 26"/><path class="s2" d="M154 86C136 62 176 44 152 12"/><path class="s3" d="M184 90C168 72 198 56 182 34"/>
+                </g>
+              </svg>
+            </div>
+
+            <figure class="polaroid cafe__polaroid" data-par="42,0,4,100" style="--base-rot: 6deg">
+              <div class="polaroid__img polaroid__img--ink"><img src="assets/img/reze-peace.jpg" alt="Black and white manga-style fan art of a girl winking and making a peace sign" width="735" height="724" loading="lazy"></div>
+              <figcaption>me, probably</figcaption>
+            </figure>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 04 · CONFESS — stack ══════════════════════════════════════ -->
+    <section class="scene scene--confess" id="stack" data-scene data-pin data-name="stack" data-chapter="04" style="--len: 220vh" aria-label="Stack">
+      <div class="pin">
+        <div class="stage stage--confess" data-tilt>
+          <div class="stage__inner">
+            <div class="confess__bg" data-par="0,20,0,-120" data-scale="1.08"></div>
+            <div class="confess__ghost confess__ghost--l script" data-par="-50,40,0,-40" aria-hidden="true">made by prince</div>
+            <div class="confess__ghost confess__ghost--r script" data-par="50,-30,0,-30" aria-hidden="true">edited by prince</div>
+
+            <div class="confess__stage">
+              <p class="confess__eyebrow script" data-rv="0.0,0.1">04 — the stack ♡</p>
+              <h2 class="confess__word" data-letters="tinker" aria-label="Tinker"><span>T</span><span>I</span><span>N</span><span>K</span><span>E</span><span>R</span></h2>
+              <p class="confess__line" data-rv="0.16,0.28"><em>teach me</em> something new.</p>
+
+              <div class="marquee marquee--a" aria-hidden="true">
+                <div class="marquee__track">
+                  <span>Python</span><i>✦</i><span>Rust</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Tauri</span><i>✦</i><span>Linux</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>Docker</span><i>✦</i><span>C++</span><i>✦</i><span>Ollama</span><i>✦</i><span>ESP32</span><i>✦</i><span>Tailscale</span><i>✦</i><span>Cloudflare</span><i>✦</i><span>Bash</span><i>✦</i><span>Git</span><i>✦</i>
+                  <span>Python</span><i>✦</i><span>Rust</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Tauri</span><i>✦</i><span>Linux</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>Docker</span><i>✦</i><span>C++</span><i>✦</i><span>Ollama</span><i>✦</i><span>ESP32</span><i>✦</i><span>Tailscale</span><i>✦</i><span>Cloudflare</span><i>✦</i><span>Bash</span><i>✦</i><span>Git</span><i>✦</i>
+                </div>
+              </div>
+              <div class="marquee marquee--b" aria-hidden="true">
+                <div class="marquee__track">
+                  <span>agentic AI</span><i>✧</i><span>home lab</span><i>✧</i><span>vanilla JS</span><i>✧</i><span>HTML</span><i>✧</i><span>CSS</span><i>✧</i><span>Tailwind</span><i>✧</i><span>PlatformIO</span><i>✧</i><span>Arduino</span><i>✧</i><span>self-hosting</span><i>✧</i><span>networking</span><i>✧</i><span>automation</span><i>✧</i>
+                  <span>agentic AI</span><i>✧</i><span>home lab</span><i>✧</i><span>vanilla JS</span><i>✧</i><span>HTML</span><i>✧</i><span>CSS</span><i>✧</i><span>Tailwind</span><i>✧</i><span>PlatformIO</span><i>✧</i><span>Arduino</span><i>✧</i><span>self-hosting</span><i>✧</i><span>networking</span><i>✧</i><span>automation</span><i>✧</i>
+                </div>
+              </div>
+
+              <div class="stack-groups">
+                <div class="stack-group" data-rv="0.46,0.58">
+                  <h3>languages</h3>
+                  <p>Python <i>·</i> Rust <i>·</i> Kotlin <i>·</i> C++ <i>·</i> JavaScript <i>·</i> TypeScript <i>·</i> HTML <i>·</i> CSS <i>·</i> Bash</p>
+                </div>
+                <div class="stack-group" data-rv="0.54,0.66">
+                  <h3>web &amp; tools</h3>
+                  <p>React <i>·</i> Next.js <i>·</i> Tailwind <i>·</i> Node.js <i>·</i> Git <i>·</i> GitHub <i>·</i> Vercel</p>
+                </div>
+                <div class="stack-group" data-rv="0.62,0.74">
+                  <h3>systems &amp; ai</h3>
+                  <p>Linux <i>·</i> Docker <i>·</i> Tailscale <i>·</i> Cloudflare <i>·</i> Ollama <i>·</i> PlatformIO <i>·</i> ESP32 <i>·</i> Arduino <i>·</i> Agentic AI <i>·</i> Home Lab</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 05 · YOUR LOVE — work ═════════════════════════════════════ -->
+    <section class="scene scene--work" id="work" data-scene data-pin data-name="work" data-chapter="05" style="--len: 620vh" aria-label="Selected work">
+      <div class="pin">
+        <div class="stage stage--work" data-tilt>
+          <div class="stage__inner">
+            <div class="work__bg" data-par="0,24,0,-120" data-scale="1.08"></div>
+
+            <div class="work__head">
+              <p class="work__script script">05 — selected work ♡</p>
+              <h2 class="work__big" aria-label="My projects">
+                <span class="work__your" data-par="0,8,0,0">My</span>
+                <span class="work__love" data-par="0,-8,0,0">Projects</span>
+              </h2>
+            </div>
+
+            <div class="work__deck">
+
+              <article class="proj" aria-label="Veyra">
+                <div class="proj__card">
+                  <div class="proj__media"><img src="assets/img/reze-city.jpg" alt="Anime-style girl beside a music player" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+                  <div class="proj__body">
+                    <p class="proj__meta"><span class="proj__num">01 / 06</span><span>music player</span></p>
+                    <p class="proj__script script">your music, one clean player</p>
+                    <h3>Veyra</h3>
+                    <p class="proj__desc">Veyra plays your local library and online sources in one clean player, on desktop and Android. Built with Tauri 2, React, TypeScript and a native audio engine in Rust.</p>
+                    <ul class="proj__tags"><li>Tauri</li><li>Rust</li><li>React</li><li>TypeScript</li></ul>
+                    <a class="proj__link" href="https://github.com/Prince-Sahani137/Veyra" target="_blank" rel="noopener noreferrer"><span>view on github</span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" aria-label="PalmForge">
+                <div class="proj__card">
+                  <div class="proj__media"><img src="assets/img/cat-glasses.jpg" alt="Manga girl in glasses next to a cat in glasses" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+                  <div class="proj__body">
+                    <p class="proj__meta"><span class="proj__num">02 / 06</span><span>android + ai</span></p>
+                    <p class="proj__script script">a coding agent in your palm</p>
+                    <h3>PalmForge</h3>
+                    <p class="proj__desc">Your own AI workspace and coding agent, on your phone.</p>
+                    <ul class="proj__tags"><li>Kotlin</li><li>Android</li><li>Agentic AI</li><li>Termux</li></ul>
+                    <a class="proj__link" href="https://github.com/Prince-Sahani137/PalmForge" target="_blank" rel="noopener noreferrer"><span>view on github</span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" aria-label="Kelmis">
+                <div class="proj__card">
+                  <div class="proj__media"><video src="assets/video/394cc34b6e397aa8fa5fe603b1772e50.mp4" muted loop playsinline preload="metadata" aria-label="Anime edit clip" style="width:100%;height:100%;object-fit:cover"></video></div>
+                  <div class="proj__body">
+                    <p class="proj__meta"><span class="proj__num">03 / 06</span><span>native linux app</span></p>
+                    <p class="proj__script script">the whole workflow, one window</p>
+                    <h3>Kelmis</h3>
+                    <p class="proj__desc">Chat, coding agents, git review and an editor in one native Linux app.</p>
+                    <ul class="proj__tags"><li>Rust</li><li>Tauri</li><li>React</li><li>TypeScript</li><li>SQLite</li></ul>
+                    <a class="proj__link" href="https://github.com/Prince-Sahani137/Kelmis" target="_blank" rel="noopener noreferrer"><span>view on github</span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" aria-label="Volt">
+                <div class="proj__card">
+                  <div class="proj__media"><svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pendulum and wave diagram" style="width:100%;height:100%;background:#10243d" fill="none" stroke="#f6efdf" stroke-width="3">
+<path d="M120 40H280"/><path d="M200 40V220" stroke-dasharray="4 8" opacity=".4"/><path d="M106 185Q200 250 294 185" stroke-dasharray="4 8" opacity=".5"/>
+<g><path d="M200 40V220"/><circle cx="200" cy="220" r="20" fill="#ffd23f" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="32 200 40;-32 200 40;32 200 40" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines=".37 0 .63 1;.37 0 .63 1"/></g>
+<path d="M30 280q21-40 42.5 0t42.5 0t42.5 0t42.5 0t42.5 0t42.5 0t42.5 0t42.5 0" stroke="#6fcaf5"/>
+<text x="30" y="325" fill="#f6efdf" stroke="none" font-size="20" font-style="italic">T = 2π√(L/g)</text></svg></div>
+                  <div class="proj__body">
+                    <p class="proj__meta"><span class="proj__num">04 / 06</span><span>education</span></p>
+                    <p class="proj__script script">physics you can play with</p>
+                    <h3>Volt</h3>
+                    <p class="proj__desc">Free, interactive Class 12 Physics lessons in the browser. No login.</p>
+                    <ul class="proj__tags"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>PWA</li></ul>
+                    <a class="proj__link" href="https://github.com/Prince-Sahani137/volt-learning" target="_blank" rel="noopener noreferrer"><span>view on github</span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" aria-label="TailDeck">
+                <div class="proj__card">
+                  <div class="proj__media proj__media--taildeck">
+                    <img src="assets/img/taildeck-dashboard.png" alt="TailDeck dashboard with live CPU, memory, GPU, hardware and system charts" width="1514" height="924" loading="lazy">
+                    <img class="clip" src="assets/img/cat-glasses.jpg" alt="Manga girl in glasses next to a cat in glasses" loading="lazy">
+                    <span class="proj__glint" aria-hidden="true"></span>
+                  </div>
+                  <div class="proj__body">
+                    <p class="proj__meta"><span class="proj__num">05 / 06</span><span>self-hosted</span></p>
+                    <p class="proj__script script">self-hosted linux control deck</p>
+                    <h3>TailDeck</h3>
+                    <p class="proj__desc">A lightweight, password-protected control panel for my own Linux or Windows machine, reachable only over Tailscale — desktop streams, a full terminal, file transfer, logs and live hardware charts in one page. Pure Python + vanilla JS, no build step.</p>
+                    <ul class="proj__tags"><li>Python</li><li>Vanilla JS</li><li>Linux</li><li>Tailscale</li><li>noVNC</li></ul>
+                    <a class="proj__link" href="https://github.com/Prince-Sahani137/taildeck" target="_blank" rel="noopener noreferrer"><span>view on github</span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" aria-label="StickChat">
+                <div class="proj__card">
+                  <div class="proj__media proj__media--stick">
+                    <div class="device" aria-hidden="true">
+                      <div class="device__screen">
+                        <p class="device__line device__line--dim">StickChat · ollama</p>
+                        <p class="device__line device__line--user">you: hi!</p>
+                        <p class="device__line">stick: hey ♡</p>
+                        <p class="device__line device__line--dim">local · ready_</p>
+                      </div>
+                      <div class="device__btns"><span>A</span><span>B</span></div>
+                      <div class="device__m5">M5</div>
+                    </div>
+                    <video class="clip" src="assets/video/3df32db457571dfcbee449b0abec5ac7_720w.mp4" muted loop playsinline preload="metadata" aria-label="Anime edit clip"></video>
+                    <span class="device__tag">M5StickC Plus2 · 240×135</span>
+                  </div>
+                  <div class="proj__body">
+                    <p class="proj__meta"><span class="proj__num">06 / 06</span><span>embedded + ai</span></p>
+                    <p class="proj__script script">a pocket-sized AI chatbot</p>
+                    <h3>StickChat</h3>
+                    <p class="proj__desc">StickChat turns the M5StickC Plus2 into a tiny three-button chat client for Ollama — streaming replies, a model browser, prompt history and local / cloud fallback on a 240×135 screen. Also a clock, timer, stopwatch and alarm.</p>
+                    <ul class="proj__tags"><li>C++</li><li>ESP32</li><li>PlatformIO</li><li>Ollama</li><li>Wi-Fi</li></ul>
+                    <a class="proj__link" href="https://github.com/Prince-Sahani137/M5StickChat" target="_blank" rel="noopener noreferrer"><span>view on github</span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
+
+              </div>
+
+            <nav class="work__nav" aria-label="Projects">
+              <button type="button" class="is-active"><i>01</i><span>Veyra</span></button>
+              <button type="button"><i>02</i><span>PalmForge</span></button>
+              <button type="button"><i>03</i><span>Kelmis</span></button>
+              <button type="button"><i>04</i><span>Volt</span></button>
+              <button type="button"><i>05</i><span>TailDeck</span></button>
+              <button type="button"><i>06</i><span>StickChat</span></button>
+            </nav>
+            <p class="work__hint">keep scrolling — 6 projects</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 06 · BLOSSOM — journey ════════════════════════════════════ -->
+    <section class="scene scene--blossom" id="journey" data-scene data-name="journey" data-chapter="06" aria-label="Experience and education">
+      <div class="blossom__bg" data-par="0,36,0,-120" data-scale="1.06" aria-hidden="true"></div>
+      <div class="blossom__glow" aria-hidden="true"></div>
+
+      <div class="blossom__branch blossom__branch--l" data-par="-40,80,-2,-20" aria-hidden="true">
+        <svg viewBox="0 0 560 380">
+          <path d="M0 40 C 130 70, 250 100, 350 170 C 400 205, 450 230, 540 240" fill="none" stroke="#5a3a2a" stroke-width="11" stroke-linecap="round"/>
+          <path d="M190 118 C 240 156, 262 206, 252 280" fill="none" stroke="#5a3a2a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M340 166 C 392 144, 434 122, 480 70" fill="none" stroke="#5a3a2a" stroke-width="6" stroke-linecap="round"/>
+          <use href="#leaf" color="#6f9b5e" transform="translate(160,104) rotate(18) scale(.42)"/>
+          <use href="#leaf" color="#88b073" transform="translate(390,150) rotate(-42) scale(.36)"/>
+          <use href="#leaf" color="#6f9b5e" transform="translate(470,232) rotate(12) scale(.34)"/>
+          <use href="#blossom" color="#ffb3c3" transform="translate(96,60) rotate(10) scale(2.3)"/>
+          <use href="#blossom" color="#ff93a8" transform="translate(198,110) rotate(-16) scale(1.8)"/>
+          <use href="#blossom" color="#ffc7d2" transform="translate(286,150) rotate(24) scale(2.1)"/>
+          <use href="#blossom" color="#ff7d97" transform="translate(356,178) rotate(-8) scale(1.55)"/>
+          <use href="#blossom" color="#ffb3c3" transform="translate(438,124) rotate(18) scale(1.9)"/>
+          <use href="#blossom" color="#ffc7d2" transform="translate(492,74) rotate(-22) scale(1.5)"/>
+          <use href="#blossom" color="#ff93a8" transform="translate(520,236) rotate(12) scale(1.6)"/>
+          <use href="#blossom" color="#ffc7d2" transform="translate(248,262) rotate(28) scale(1.45)"/>
+          <use href="#blossom" color="#ffb3c3" transform="translate(172,164) rotate(-30) scale(1.3)"/>
+          <use href="#blossom" color="#ff7d97" transform="translate(404,196) rotate(6) scale(1.15)"/>
+          <circle cx="330" cy="112" r="6" fill="#ffc7d2"/>
+          <circle cx="456" cy="178" r="5" fill="#ffb3c3"/>
+          <circle cx="130" cy="126" r="5" fill="#ff93a8"/>
+        </svg>
+      </div>
+      <div class="blossom__branch blossom__branch--r" data-par="40,60,2,-10" aria-hidden="true">
+        <svg viewBox="0 0 560 380">
+          <g transform="translate(560,0) scale(-1,1)">
+            <path d="M0 40 C 130 70, 250 100, 350 170 C 400 205, 450 230, 540 240" fill="none" stroke="#5a3a2a" stroke-width="11" stroke-linecap="round"/>
+            <path d="M190 118 C 240 156, 262 206, 252 280" fill="none" stroke="#5a3a2a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M340 166 C 392 144, 434 122, 480 70" fill="none" stroke="#5a3a2a" stroke-width="6" stroke-linecap="round"/>
+            <use href="#blossom" color="#ffc7d2" transform="translate(100,64) rotate(14) scale(2)"/>
+            <use href="#blossom" color="#ff93a8" transform="translate(214,118) rotate(-12) scale(1.6)"/>
+            <use href="#blossom" color="#ffb3c3" transform="translate(330,168) rotate(20) scale(1.9)"/>
+            <use href="#blossom" color="#ff7d97" transform="translate(430,130) rotate(-18) scale(1.5)"/>
+            <use href="#blossom" color="#ffc7d2" transform="translate(498,82) rotate(8) scale(1.35)"/>
+            <use href="#blossom" color="#ffb3c3" transform="translate(250,256) rotate(22) scale(1.25)"/>
+            <use href="#leaf" color="#88b073" transform="translate(160,108) rotate(24) scale(.38)"/>
+            <use href="#leaf" color="#6f9b5e" transform="translate(410,214) rotate(-20) scale(.32)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="petals" id="petals" aria-hidden="true"></div>
+
+      <div class="journey">
+        <header class="journey__head">
+          <p class="eyebrow script rv">06 — the journey ♡</p>
+          <h2 class="journey__title rv" style="--d:.08s">Still on<br><em>the road.</em></h2>
+        </header>
+
+        <figure class="polaroid journey__photo rv" style="--d:.2s; --base-rot: -4deg">
+          <div class="polaroid__img"><img src="assets/img/summer-walk.png" alt="Girl walking past rice fields under a big cloud" loading="lazy"></div>
+          <figcaption>summer walk</figcaption>
+        </figure>
+
+        <figure class="polaroid journey__clip rv" style="--base-rot: 4deg">
+          <div class="polaroid__img"><video class="reel" src="assets/video/c04ae47062c9a17064071a871044cb9d_720w.mp4" muted loop playsinline preload="metadata" aria-label="Anime edit clip"></video></div>
+          <figcaption>on repeat ♡</figcaption>
+        </figure>
+
+        <div class="tl-grid">
+          <article class="tl-card rv" style="--d:.1s" data-par="0,26,0,0">
+            <div class="tl-card__top"><span class="tl-badge">ongoing</span><span class="tl-mono" aria-hidden="true">AI</span></div>
+            <p class="tl-org">Independent</p>
+            <h3>Agentic AI Developer</h3>
+            <p class="tl-sum">Building agentic workflows and local AI tooling.</p>
+            <ul>
+              <li>Tool-using AI agents and automation pipelines around local models</li>
+              <li>Shipping experiments end to end — prompt design to the interface</li>
+            </ul>
+            <p class="tl-tags"><span>Agentic AI</span><span>Ollama</span><span>Python</span><span>Automation</span></p>
+          </article>
+
+          <article class="tl-card rv" style="--d:.18s" data-par="0,44,0,0">
+            <div class="tl-card__top"><span class="tl-badge">ongoing</span><span class="tl-mono" aria-hidden="true">HL</span></div>
+            <p class="tl-org">Home Lab</p>
+            <h3>Self-hosted infrastructure</h3>
+            <p class="tl-sum">Linux boxes, containers and a tailnet-only network.</p>
+            <ul>
+              <li>Ubuntu &amp; Kali machines, Docker services, Tailscale-only network</li>
+              <li>Self-hosted dashboards, file transfer and remote access for my hardware</li>
+            </ul>
+            <p class="tl-tags"><span>Linux</span><span>Docker</span><span>Tailscale</span><span>Cloudflare</span></p>
+          </article>
+
+          <article class="tl-card tl-card--edu rv" style="--d:.26s">
+            <div class="tl-card__top"><span class="tl-badge tl-badge--edu">pursuing</span><span class="tl-mono" aria-hidden="true">12</span></div>
+            <p class="tl-org">School</p>
+            <h3>Class 12 · Science</h3>
+            <p class="tl-sum">Currently in 12th standard, Mau, Uttar Pradesh.</p>
+            <p class="tl-tags"><span>Science</span><span>Class 12</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--strip scene--friends" id="friends" data-scene data-name="friends" data-chapter="07" aria-label="Cool friends">
+      <p class="eyebrow script">07 — people i vibe with ♡</p>
+      <h2 class="strip__title">My kind of people</h2>
+      <div class="strip" tabindex="0"><figure class="polaroid strip__item"><img src="assets/site/friends/lazy.jpg" data-live="https://princesahani.site/friends/lazy.jpg" alt="Lazy" loading="lazy"><figcaption>Lazy</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/friends/rizz.jpg" data-live="https://princesahani.site/friends/rizz.jpg" alt="Rizz" loading="lazy"><figcaption>Rizz</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/friends/dakar.jpeg" data-live="https://princesahani.site/friends/dakar.jpeg" alt="Dakar" loading="lazy"><figcaption>Dakar</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/friends/tsunfy.png" data-live="https://princesahani.site/friends/tsunfy.png" alt="Tsunfy" loading="lazy"><figcaption>Tsunfy</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/friends/larry.jpeg" data-live="https://princesahani.site/friends/larry.jpeg" alt="Larry" loading="lazy"><figcaption>Larry</figcaption></figure></div>
+      <p class="strip__nav"><button type="button" data-slide="-1" aria-label="Previous">← back</button><button type="button" data-slide="1" aria-label="Next">more →</button></p>
+    </section>
+
+    <section class="scene scene--strip scene--cats" id="cats" data-scene data-name="cats" data-chapter="08" aria-label="Cats (and friends)">
+      <p class="eyebrow script">08 — my cats and other animals ♡</p>
+      <h2 class="strip__title">Cats (and friends)</h2>
+      <div class="strip" tabindex="0"><figure class="polaroid strip__item"><img src="assets/site/gallery/1.jpg" data-live="https://princesahani.site/gallery/1.jpg" alt="Baby rizzcar with rizz" loading="lazy"><figcaption>Baby rizzcar with rizz</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/2.jpg" data-live="https://princesahani.site/gallery/2.jpg" alt="Baby rizzcar eeping" loading="lazy"><figcaption>Baby rizzcar eeping</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/3.jpg" data-live="https://princesahani.site/gallery/3.jpg" alt="Rizzcar ah biting" loading="lazy"><figcaption>Rizzcar ah biting</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/4.jpg" data-live="https://princesahani.site/gallery/4.jpg" alt="BIG ah rizzcar" loading="lazy"><figcaption>BIG ah rizzcar</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/5.jpg" data-live="https://princesahani.site/gallery/5.jpg" alt="Rizzcar in a nest being a bird" loading="lazy"><figcaption>Rizzcar in a nest being a bird</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/6.jpg" data-live="https://princesahani.site/gallery/6.jpg" alt="Lazy&#x27;s lil car" loading="lazy"><figcaption>Lazy&#x27;s lil car</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/7.jpg" data-live="https://princesahani.site/gallery/7.jpg" alt="holy cute lil car" loading="lazy"><figcaption>holy cute lil car</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/8.jpg" data-live="https://princesahani.site/gallery/8.jpg" alt="catto ying and yang" loading="lazy"><figcaption>catto ying and yang</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/9.jpg" data-live="https://princesahani.site/gallery/9.jpg" alt="my car eeping peacefully unfortunately passed on 22 November 2026" loading="lazy"><figcaption>my car eeping peacefully unfortunately passed on 22 November 2026</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/10.jpg" data-live="https://princesahani.site/gallery/10.jpg" alt="Ayush&#x27;s ah car" loading="lazy"><figcaption>Ayush&#x27;s ah car</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/11.jpg" data-live="https://princesahani.site/gallery/11.jpg" alt="Mogging Rizzcar" loading="lazy"><figcaption>Mogging Rizzcar</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/12.jpg" data-live="https://princesahani.site/gallery/12.jpg" alt="Vishal&#x27;s catto" loading="lazy"><figcaption>Vishal&#x27;s catto</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/13.jpg" data-live="https://princesahani.site/gallery/13.jpg" alt="My car just after her rescue" loading="lazy"><figcaption>My car just after her rescue</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/14.jpg" data-live="https://princesahani.site/gallery/14.jpg" alt="Vishal&#x27;s car burrito" loading="lazy"><figcaption>Vishal&#x27;s car burrito</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/15.jpg" data-live="https://princesahani.site/gallery/15.jpg" alt="My old dog montey unfortunately he also passed away" loading="lazy"><figcaption>My old dog montey unfortunately he also passed away</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/16.jpg" data-live="https://princesahani.site/gallery/16.jpg" alt="Him eating mithaii ah" loading="lazy"><figcaption>Him eating mithaii ah</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/17.jpg" data-live="https://princesahani.site/gallery/17.jpg" alt="My catto loved my laptop &lt;/3" loading="lazy"><figcaption>My catto loved my laptop &lt;/3</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/18.jpg" data-live="https://princesahani.site/gallery/18.jpg" alt="Found this cute lil ah mouse" loading="lazy"><figcaption>Found this cute lil ah mouse</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/19.jpg" data-live="https://princesahani.site/gallery/19.jpg" alt="This catto visited me when i was in delhi" loading="lazy"><figcaption>This catto visited me when i was in delhi</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/20.jpg" data-live="https://princesahani.site/gallery/20.jpg" alt="My catto just after rescue" loading="lazy"><figcaption>My catto just after rescue</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/21.jpg" data-live="https://princesahani.site/gallery/21.jpg" alt="Wanted to buy this catto but too expensive" loading="lazy"><figcaption>Wanted to buy this catto but too expensive</figcaption></figure><figure class="polaroid strip__item"><img src="assets/site/gallery/22.jpg" data-live="https://princesahani.site/gallery/22.jpg" alt="Holy lazy&#x27;s catto family" loading="lazy"><figcaption>Holy lazy&#x27;s catto family</figcaption></figure></div>
+      <p class="strip__nav"><button type="button" data-slide="-1" aria-label="Previous">← back</button><button type="button" data-slide="1" aria-label="Next">more →</button></p>
+    </section>
+
+    <!-- ══ 07 · END — contact ════════════════════════════════════════ -->
+    <section class="scene scene--end" id="contact" data-scene data-name="contact" data-chapter="09" aria-label="Contact">
+      <div class="end__glow" aria-hidden="true"></div>
+      <div class="end__inner">
+        <p class="end__script script rv">and that's the edit ♡</p>
+        <h2 class="end__title kinetic rv" data-kinetic="0.1,0.5">Meet me at<br><em>the café?</em></h2>
+        <p class="end__sub rv" style="--d:.15s">Got a project, an idea, or just want to talk Linux and anime edits? My inbox is open.</p>
+
+        <p class="end__mail rv" style="--d:.22s"><a href="mailto:contact@princesahani.site">contact@princesahani.site</a></p>
+
+        <ul class="end__socials rv" style="--d:.3s">
+          <li><a href="https://github.com/Prince-Sahani137" target="_blank" rel="noopener noreferrer"><span>GitHub</span><em>↗</em></a></li>
+          <li><a href="https://www.instagram.com/prince_sahani137" target="_blank" rel="noopener noreferrer"><span>Instagram</span><em>↗</em></a></li>
+          <li><span class="end__handle">Discord <b>sub4ru13</b></span></li>
+          <li><a href="mailto:contact@princesahani.site"><span>Email</span><em>↗</em></a></li>
+        </ul>
+
+        <figure class="polaroid end__photo" data-par="40,70,3,60" style="--base-rot: 3deg">
+          <div class="polaroid__img"><img src="assets/img/reze-city.jpg" alt="Anime-style girl standing on a city balcony at night beside a retro music player UI" width="736" height="552" loading="lazy"></div>
+          <figcaption>lost soul down ♡</figcaption>
+        </figure>
+
+        <div class="end__reel rv"><video class="reel" src="assets/video/f4b0527e5dcb1f8a14a4c84e5a981af4_720w.mp4" muted loop playsinline preload="metadata" aria-label="Sunset anime edit clip"></video><img src="assets/img/reze-demon.jpg" alt="Manga panel of the bomb devil" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="scene scene--end scene--guest" id="guestbook" data-scene data-name="guestbook" data-chapter="10" aria-label="Guestbook">
+      <div class="end__inner">
+        <p class="end__script script">10 — leave a flower before you go ♡</p>
+        <h2 class="end__title">Guestbook</h2>
+        <p class="end__sub">Say hi, leave a trace, or drop a tiny note from your corner of the internet.</p>
+        <p class="end__mail"><a href="https://princesahani.site/guestbook" target="_blank" rel="noopener noreferrer">sign the guestbook ↗</a></p>
+
+        <footer class="end__footer">
+          <span>© 2026 Prince Sahani</span>
+          <span>built with HTML, CSS and JavaScript</span>
+          <span>inspired by <a href="https://www.youtube.com/watch?v=jCs1Kn7eRco" target="_blank" rel="noopener noreferrer">@miraze-ae's “Confess your love” edit</a></span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <noscript>
+    <p style="position:fixed;bottom:0;left:0;right:0;z-index:999;background:#111;color:#f4ead8;padding:8px 14px;font:12px/1.4 sans-serif;text-align:center">This portfolio plays best with JavaScript on — scroll scenes are driven by it. All the text is still right here.</p>
+  </noscript>
+
+  <script src="main.js"></script>
+</body>
+</html>
