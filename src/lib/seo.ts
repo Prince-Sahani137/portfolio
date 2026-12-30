@@ -68,7 +68,7 @@ export function siteJsonLd() {
         name: site.name,
         alternateName: [site.githubHandle, site.instagramHandle.replace(/^@/, "")],
         url: siteUrl,
-        image: `${siteUrl}/avatars/pfp-1.webp`,
+        image: `${siteUrl}/avatars/pfp-2.webp`,
         description: site.description,
         jobTitle: site.role,
         address: {
