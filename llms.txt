@@ -1,0 +1,15 @@
+# Prince Sahani
+> Student and self-taught developer from Mau, Uttar Pradesh, India. Builds agentic AI tools, self-hosted home-lab projects and embedded devices.
+
+## Links
+- [Portfolio](https://princesahani.site/)
+- [Guestbook](https://princesahani.site/guestbook)
+- [GitHub](https://github.com/Prince-Sahani137)
+
+## Projects
+- [PalmForge](https://github.com/Prince-Sahani137/PalmForge): AI workspace and coding agent on Android
+- Veyra: music player
+- Kelmis, TailDeck (Linux control deck), StickChat (pocket AI chatbot)
+
+## Contact
+contact@princesahani.site
