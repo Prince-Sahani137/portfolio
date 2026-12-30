@@ -40,7 +40,7 @@ li svg{width:42px;height:42px;flex:none;background:#efe1c8;border-radius:8px}
 time{font:700 18px Caveat,cursive;color:var(--red)}
 .side{display:flex;align-items:center;gap:10px;margin-top:18px}
 .side img{width:130px}
-.peek{display:block;width:min(260px,70%);margin:36px auto 0;border-radius:18px;rotate:-2deg}
+.peek{max-width:100%;display:block;width:min(260px,70%);margin:36px auto 0;border-radius:18px;rotate:-2deg}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -53,7 +53,7 @@ time{font:700 18px Caveat,cursive;color:var(--red)}
       <h1>Guestbook</h1>
       <p class="meme">sir this is a guestbook. may i take your message?</p>
     </div>
-    <figure><img src="assets/img/gb-shift.png" alt="Manga-style girl in a fast food cap and headset"><figcaption>working the night shift for your notes</figcaption></figure>
+    <figure><img src="assets/img/gb-shift.webp" alt="Manga-style girl in a fast food cap and headset"><figcaption>working the night shift for your notes</figcaption></figure>
   </div>
   <div class="grid">
     <div>
@@ -71,7 +71,7 @@ time{font:700 18px Caveat,cursive;color:var(--red)}
       <div class="row" style="margin-bottom:14px"><h2>notes people left</h2><span class="script" id="count"></span></div>
       <p class="script" id="note">loading... blame the wifi</p>
       <ul id="list"></ul>
-      <img class="peek" src="assets/img/gb-eyes.gif" alt="Animated close-up of green-eyed anime girl sticking out her tongue">
+      <video class="peek" src="assets/video/gb-eyes.mp4" aria-label="Animated close-up of green-eyed anime girl sticking out her tongue" autoplay muted loop playsinline></video>
       <p class="meme" style="text-align:center;margin-top:12px">me watching you type "first"</p>
     </section>
   </div>
