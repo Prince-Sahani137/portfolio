@@ -28,7 +28,7 @@ export const config: SiteConfig = {
     email,
     url: "https://princesahani.site",
     // Change this date whenever you change real content (used by the sitemap and llms.txt).
-    updated: "2026-12-01",
+    updated: "2026-12-30",
     // Used by Google / AI assistants / link previews:
     description:
       "Prince Sahani is a 19-year-old student and self-taught developer from India. He builds agentic AI tools, home-lab projects and embedded devices.",
@@ -36,7 +36,7 @@ export const config: SiteConfig = {
     intro: [
       "__Student__ and self-taught __developer__ from India.",
       "I love __home-labbing__, building things and poking at the codebase.",
-      "Currently in 12th standard, learning by shipping — most recently [**TailDeck**](/projects/taildeck) and [**StickChat**](/projects/m5stickchat).",
+      "Currently in 12th standard, learning by shipping — most recently [**PalmForge**](/projects/palmforge) and [**Kelmis**](/projects/kelmis).",
     ],
   },
 
@@ -104,6 +104,10 @@ export const config: SiteConfig = {
       { name: "PlatformIO", icon: "platformio" },
       { name: "ESP32", icon: "espressif" },
       { name: "Agentic AI" },
+      { name: "Rust", icon: "rust", invertOnDark: true },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tauri", icon: "tauri" },
+      { name: "Kotlin", icon: "kotlin" },
     ],
   },
 
@@ -165,44 +169,115 @@ export const config: SiteConfig = {
     {
       slug: "veyra",
       title: "Veyra – Music Player",
-      subtitle: "Desktop music player",
-      tagline: "A premium, native-feeling music player for Linux, built with Tauri 2, React and Rust.",
+      subtitle: "Cross-platform music player",
+      tagline: "A fast, native music player for Linux, Windows, macOS and Android, built with Tauri 2, React and Rust.",
       description:
-        "Veyra is a premium, native-feeling music player for Linux. Tauri 2 + React + Rust, with a real audio engine, a provider-agnostic music layer and Discord Rich Presence.",
+        "Veyra plays your local library and online sources in one clean player, on desktop and Android. Built with Tauri 2, React, TypeScript and a native audio engine in Rust.",
       highlights: [],
       tags: ["Tauri", "Rust", "React", "TypeScript"],
       icon: "music",
       featured: true,
-      links: [{ label: "GitHub", href: "https://github.com/Prince-Sahani137/veyra" }],
-      status: "In development · Milestone 1 complete",
+      links: [
+        { label: "GitHub", href: "https://github.com/Prince-Sahani137/Veyra" },
+        { label: "Download", href: "https://github.com/Prince-Sahani137/Veyra/releases" },
+      ],
+      status: "Open source · v0.2.1",
       overview: [
-        "Veyra is a premium, native-feeling music player for Linux. The shell is Tauri 2 with a React front end, and the heavy lifting lives in Rust: a real audio engine, a provider-agnostic music layer and Discord Rich Presence.",
-        "Milestone 1 is done: the shell runs, every route renders and the typed IPC bridge round-trips. Playback is the next milestone, and the player bar says so honestly instead of pretending.",
+        "Veyra is a fast, native music player that brings local files and online sources together on desktop and Android.",
+        "Playback runs in a native audio engine written in Rust, with a React front end on Tauri 2. Android support is experimental.",
       ],
       features: [
-        { title: "Native-feeling shell", text: "Tauri 2 + React with a glass design system: glass on three surfaces per view, never on scrolling content." },
-        { title: "Audio engine in Rust", text: "Playback lives in Rust. The UI is only a projection of PlayerState." },
-        { title: "Provider-agnostic music layer", text: "A provider can only stream audio if it is licensed to. Everything else is labelled honestly." },
-        { title: "Discord Rich Presence", text: "Presence mapping over Discord's IPC protocol, with a documented state machine." },
-        { title: "Typed IPC bridge", text: "A typed contract between the React UI and the Rust core, covered by tests." },
-        { title: "Documented from day one", text: "Architecture, design system, screens, providers, Discord, Linux build and roadmap docs live in the repo." },
+        { title: "Native playback", text: "MP3, FLAC, WAV, AAC, ALAC, Ogg Vorbis, Opus, AIFF and supported PCM formats." },
+        { title: "Player features", text: "Gapless playback, queue, shuffle, repeat, sleep timer, 10-band EQ and ReplayGain." },
+        { title: "Library", text: "Folder scanning, embedded tags and artwork, playlists, likes, history and stats." },
+        { title: "Music providers", text: "Local files, YouTube Music and Jamendo, plus Spotify metadata and remote control." },
+        { title: "Lyrics", text: "Local LRC files and optional online lookup through LRCLIB." },
+        { title: "Desktop integrations", text: "MPRIS, Windows SMTC, macOS Now Playing, tray controls and Discord Rich Presence." },
       ],
       quickStart: [
-        { title: "Run the app", code: "npm install\nnpm run tauri dev      # desktop app\nnpm run dev            # browser preview at http://localhost:1420" },
-        { title: "Test and build", code: "npm test               # Vitest\nnpm run build          # tsc --noEmit + vite build\ncd src-tauri && cargo test && cargo clippy --all-targets -- -D warnings" },
+        { title: "Install from the command line (Linux and Windows)", code: "npm install --global veyra-music\nveyra-music install" },
+        { title: "Run from source", code: "git clone https://github.com/Prince-Sahani137/Veyra.git\ncd Veyra\nnpm ci\nnpm run tauri dev" },
       ],
       specs: [
-        { label: "Stack", value: "Tauri 2 · React · Rust" },
-        { label: "Platform", value: "Linux" },
-        { label: "Status", value: "Milestone 1 complete" },
-        { label: "Docs", value: "architecture, design system, screens, providers, Discord, roadmap" },
+        { label: "Stack", value: "Tauri 2 · React · TypeScript · Rust" },
+        { label: "Platforms", value: "Linux, Windows, macOS 14.2+, Android (experimental)" },
+        { label: "License", value: "MIT or Apache-2.0" },
       ],
-      principles: [
-        "Playback lives in Rust. The UI is a projection of PlayerState.",
-        "A provider can only stream audio if it is licensed to. Everything else is labelled honestly.",
-        "Glass is used on three surfaces per view, never on scrolling content.",
-        "No button ships that does nothing.",
-        "Every feature has an error path, and every error has a human sentence.",
+    },
+    {
+      slug: "palmforge",
+      title: "PalmForge",
+      subtitle: "AI workspace for Android",
+      tagline: "Your own AI workspace and coding agent, on your phone.",
+      description:
+        "PalmForge is an Android app for chatting with the AI providers you choose, saving memories and running a coding agent through Termux. No PalmForge account or server in the middle.",
+      highlights: [],
+      tags: ["Kotlin", "Android", "Agentic AI", "Termux"],
+      icon: "sparkles",
+      links: [
+        { label: "GitHub", href: "https://github.com/Prince-Sahani137/PalmForge" },
+        { label: "Download APK", href: "https://github.com/Prince-Sahani137/PalmForge/releases/latest" },
+      ],
+      image: "/projects/palmforge-home.jpg",
+      imageAlt: "PalmForge home screen with Chat and Agent modes",
+      status: "Open source · v0.25",
+      features: [
+        { title: "Many providers", text: "Chat with models from 15 AI providers, or your own OpenAI-compatible endpoint." },
+        { title: "Coding agent", text: "OpenCode can read, edit and run code in a project folder, with your approval (needs Termux)." },
+        { title: "Memory", text: "Save notes that PalmForge recalls in later chats." },
+        { title: "Messaging", text: "Talk to it from your own Telegram bot; WhatsApp is supported with extra setup." },
+        { title: "Private by design", text: "No account and no telemetry. API keys are encrypted on the phone." },
+      ],
+      specs: [
+        { label: "Platform", value: "Android 8.0+" },
+        { label: "License", value: "Apache-2.0" },
+      ],
+    },
+    {
+      slug: "kelmis",
+      title: "Kelmis",
+      subtitle: "Developer workspace for Linux",
+      tagline: "Chat, coding agents, git review and an editor in one native Linux app.",
+      description:
+        "Kelmis is a native Linux developer workspace with multi-model chat, coding agents, git review, an editor with live preview, an MCP marketplace and a memory graph.",
+      highlights: [],
+      tags: ["Rust", "Tauri", "React", "TypeScript", "SQLite"],
+      icon: "code",
+      links: [{ label: "GitHub", href: "https://github.com/Prince-Sahani137/Kelmis" }],
+      status: "Open source · v0.1.0",
+      features: [
+        { title: "Multi-model chat", text: "OpenAI-compatible, Anthropic and Google Gemini providers." },
+        { title: "Coding agents", text: "Run OpenCode, Claude Code or Codex in a workspace, with approval for every run." },
+        { title: "Git and editor", text: "Review diffs with a model, edit files and preview them live." },
+        { title: "Memory graph", text: "Notes, projects and links in an interactive graph, with Obsidian export and import." },
+        { title: "Secrets in the keyring", text: "API keys are stored in the Linux Secret Service, never in the database." },
+      ],
+      specs: [
+        { label: "Stack", value: "Rust · Tauri 2 · React 19 · TypeScript · SQLite" },
+        { label: "Platform", value: "Linux" },
+      ],
+    },
+    {
+      slug: "volt",
+      title: "Volt",
+      subtitle: "Interactive CBSE learning",
+      tagline: "Free, interactive Class 12 Physics lessons in the browser. No login.",
+      description:
+        "Volt teaches CBSE Class 12 Physics by having you predict, explore and solve: 24 lessons across ten chapters, with interactive widgets and offline support.",
+      highlights: [],
+      tags: ["React", "TypeScript", "Tailwind", "PWA"],
+      icon: "zap",
+      links: [{ label: "GitHub", href: "https://github.com/Prince-Sahani137/volt-learning" }],
+      status: "Open source",
+      features: [
+        { title: "24 lessons", text: "Ten chapters of CBSE Class 12 Physics." },
+        { title: "Interactive widgets", text: "Experiment with charges, circuits, lenses and more." },
+        { title: "Teacher mode", text: "A silent projector layout with arrow-key navigation." },
+        { title: "Works offline", text: "Installable PWA; progress stays in the browser." },
+      ],
+      specs: [
+        { label: "Stack", value: "Vite · React · TypeScript · Tailwind" },
+        { label: "License", value: "AGPL-3.0 (code), CC BY-SA 4.0 (lessons)" },
       ],
     },
     {
@@ -400,7 +475,7 @@ export const config: SiteConfig = {
     "Finished 12th standard at Amrit Public School",
     "Building agentic AI tools and local-model workflows with Ollama",
     "Growing my home lab: Ubuntu, Docker, Tailscale and Cloudflare",
-    "Shipping small projects to learn faster — like TailDeck and StickChat",
+    "Shipping small projects to learn faster — like PalmForge, Kelmis and Volt",
   ],
   tinkering: [
     {
