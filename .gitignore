@@ -44,3 +44,4 @@ next-env.d.ts
 /out/
 .wrangler/
 .dev.vars
+.playwright-mcp/
