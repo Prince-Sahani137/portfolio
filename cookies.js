@@ -1,6 +1,7 @@
 /* joke cookie banner: sets no cookies, only remembers that you answered */
 (() => {
-  try { if (localStorage.getItem('cookieJoke')) return; } catch {}
+  const show = () => {
+  if (document.getElementById('ck')) return;
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const lines = {
     allow: ['W rizz. +1000 aura 🗿', 'skibidi accepted. the cookies were in ohio all along.', 'no cap you just ate. (i already ate.)', 'gyatt, such trust. fanum tax applied: 1 invisible cookie.'],
@@ -35,4 +36,20 @@
     setTimeout(() => el.remove(), 4000);
   });
   document.body.appendChild(el);
+  };
+  let seen = false;
+  try { seen = !!localStorage.getItem('cookieJoke'); } catch {}
+  if (!seen) show();
+
+  const foot = document.querySelector('.end__footer');
+  if (foot) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '🍪';
+    b.title = 'cookies';
+    b.setAttribute('aria-label', 'Show the cookie popup again');
+    b.style.cssText = 'font-size:16px;line-height:1;background:none;border:1px solid currentColor;border-radius:50%;width:32px;height:32px;cursor:pointer';
+    b.addEventListener('click', show);
+    foot.appendChild(b);
+  }
 })();
