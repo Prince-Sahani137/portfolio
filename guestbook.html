@@ -4,49 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guestbook — Prince Sahani</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-:root{--bg:#0a0b0a;--fg:#e8ece8;--mut:#98a098;--brand:#19d99b;--line:#ffffff26;--strong:#ffffff9e;--err:#ff6568}
+:root{--paper:#f1e4cf;--card:#fffaf0;--ink:#33211a;--navy:#14213d;--red:#a4301f;--line:#6e461933;--err:#a4301f}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--fg);font:12px/1.6 'JetBrains Mono',monospace}
-a{color:inherit;text-underline-offset:4px}a:hover{color:var(--brand)}
-header{display:flex;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--line);font-weight:700}
-main{max-width:1100px;margin:auto;padding:40px 24px;display:flex;flex-direction:column;gap:24px}
-h1{font:700 34px 'Space Grotesk',monospace}h2{font-size:14px}
-.mut{color:var(--mut)}.br{color:var(--brand)}
-.grid{display:grid;gap:16px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.box{border:1px solid var(--strong);padding:20px}
-form{display:flex;flex-direction:column;gap:16px}
-label{display:flex;flex-direction:column;gap:6px}
+body{background:var(--paper);color:var(--ink);font:14px/1.6 Manrope,sans-serif;overflow-x:hidden}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
+header{display:flex;justify-content:space-between;padding:18px 24px;color:var(--navy)}
+header a{text-decoration:none}.logo{font:italic 700 22px 'Playfair Display',serif}
+main{max-width:1060px;margin:auto;padding:16px 20px 60px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.script{font:700 26px Caveat,cursive;color:var(--red)}
+h1{font:900 italic clamp(46px,8vw,92px)/1 'Playfair Display',serif;color:var(--navy)}
+.meme{font:20px 'Permanent Marker',cursive;color:var(--red);rotate:-3deg}
+figure{background:var(--card);padding:10px 10px 6px;box-shadow:0 18px 40px -18px #5a340f88;text-align:center;width:200px;rotate:4deg}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+figcaption{font:700 21px Caveat,cursive;line-height:1.1;margin-top:6px}
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 30px 60px -38px #5a340faa}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:800}
 .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
-input,textarea,button{font:inherit;color:inherit;background:none;border:1px solid var(--strong);padding:8px 12px;outline:0}
-input:focus,textarea:focus{border-color:var(--brand)}textarea{resize:none}
-button{cursor:pointer;padding:10px}button:hover{border-color:var(--brand);color:var(--brand)}button:disabled{opacity:.4;pointer-events:none}
+.mut{opacity:.65;font-weight:400}.br{color:var(--red)}
+input,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;resize:none}
+input:focus,textarea:focus{outline:2px solid var(--red)}
+button{font:22px 'Permanent Marker',cursive;background:var(--red);color:#fff;border:0;border-radius:40px;padding:10px;cursor:pointer;rotate:-1deg}
+button:hover{background:var(--navy)}button:disabled{opacity:.45;cursor:default}
 .hp{position:absolute;left:-9999px}
-ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-li{display:flex;gap:12px;border:1px solid var(--line);padding:12px}
-li>div{flex:1;min-width:0}li p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
-li svg{width:40px;height:40px;flex:none;border:1px solid var(--strong);background:#171a17}
+h2{font:italic 700 28px 'Playfair Display',serif}
+ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+li{display:flex;gap:14px;background:var(--card);padding:16px;box-shadow:0 14px 30px -22px #5a340f;rotate:-.6deg}
+li:nth-child(even){rotate:.7deg}
+li>div{flex:1;min-width:0}li p{white-space:pre-wrap;overflow-wrap:anywhere}
+li svg{width:42px;height:42px;flex:none;background:#efe1c8;border-radius:8px}
+time{font:700 18px Caveat,cursive;color:var(--red)}
+.side{display:flex;align-items:center;gap:10px;margin-top:18px}
+.side img{width:130px}
+.peek{display:block;width:min(260px,70%);margin:36px auto 0;border-radius:18px;rotate:-2deg}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header><a href="/">[ Prince Sahani ]</a><a href="/">[ home ]</a></header>
+<header><a class="logo" href="/">Prince Sahani ♡</a><a href="/">← back home</a></header>
 <main>
-  <div><h1>[ Guestbook ]</h1><p class="mut">Leave a message, say hi!</p></div>
+  <div class="hero">
+    <div>
+      <p class="script">10 — leave a flower before you go ♡</p>
+      <h1>Guestbook</h1>
+      <p class="meme">sir this is a guestbook. may i take your message?</p>
+    </div>
+    <figure><img src="assets/img/gb-shift.png" alt="Manga-style girl in a fast food cap and headset"><figcaption>working the night shift for your notes</figcaption></figure>
+  </div>
   <div class="grid">
-    <form class="box" id="form">
-      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label><span>Name <b class="br">*</b></span><input name="name" required maxlength="40" placeholder="Your name..."></label>
-      <label><span>Website <span class="mut">(optional)</span></span><input name="website" type="url" maxlength="200" placeholder="https://..."></label>
-      <label><span class="row"><span>Message <b class="br">*</b></span><span class="mut" id="left">280</span></span><textarea name="message" required maxlength="280" rows="4" placeholder="Write something nice..."></textarea></label>
-      <button id="send">[ Submit Message → ]</button>
-      <p id="status" role="status"></p>
-    </form>
-    <section class="box">
-      <div class="row" style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px"><h2>Messages</h2><span class="mut" id="count"></span></div>
-      <p class="mut" id="note">Loading messages…</p>
+    <div>
+      <form class="box" id="form">
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label><span>Name <b class="br">*</b></span><input name="name" required maxlength="40" placeholder="main character name..."></label>
+        <label><span>Website <span class="mut">(optional, flex it)</span></span><input name="website" type="url" maxlength="200" placeholder="https://..."></label>
+        <label><span class="row"><span>Message <b class="br">*</b></span><span class="mut" id="left">280</span></span><textarea name="message" required maxlength="280" rows="4" placeholder="say something nice (or unhinged, but nicely)"></textarea></label>
+        <button id="send">send it ♡</button>
+        <p id="status" role="status"></p>
+      </form>
+      <div class="side"><img src="assets/img/gb-arrow.png" alt="Arrow pointing at the form"><p class="meme">bro really scrolled all the way here and didn't sign?</p></div>
+    </div>
+    <section>
+      <div class="row" style="margin-bottom:14px"><h2>notes people left</h2><span class="script" id="count"></span></div>
+      <p class="script" id="note">loading... blame the wifi</p>
       <ul id="list"></ul>
+      <img class="peek" src="assets/img/gb-eyes.gif" alt="Animated close-up of green-eyed anime girl sticking out her tongue">
+      <p class="meme" style="text-align:center;margin-top:12px">me watching you type "first"</p>
     </section>
   </div>
 </main>
@@ -55,7 +81,7 @@ const $=id=>document.getElementById(id),form=$('form');
 let entries=[];
 function icon(name){
   let h=2166136261;for(const c of name.toLowerCase()){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h>>>=0;
-  let r='';for(let y=0;y<5;y++)for(let x=0;x<5;x++)if((h>>(y*3+(x<3?x:4-x)))&1)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="hsl(${h%360} 70% 55%)"/>`;
+  let r='';for(let y=0;y<5;y++)for(let x=0;x<5;x++)if((h>>(y*3+(x<3?x:4-x)))&1)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="hsl(${h%360} 55% 42%)"/>`;
   return `<svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 }
 function ago(v){
@@ -68,8 +94,8 @@ function ago(v){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function render(){
   $('count').textContent=`( ${entries.length} )`;
-  $('note').textContent=entries.length?'':'No messages yet. Be the first to sign it.';
-  $('list').innerHTML=entries.map(e=>`<li>${icon(e.name)}<div><div class="row"><b>${/^https?:/i.test(e.website||'')?`<a href="${esc(e.website)}" target="_blank" rel="nofollow ugc noopener noreferrer">${esc(e.name)} ↗</a>`:esc(e.name)}</b><time class="mut">[ ${ago(e.createdAt)} ]</time></div><p class="mut">${esc(e.message)}</p></div></li>`).join('');
+  $('note').textContent=entries.length?'':'empty... be the first, pls 🥺';
+  $('list').innerHTML=entries.map(e=>`<li>${icon(e.name)}<div><div class="row"><b>${/^https?:/i.test(e.website||'')?`<a href="${esc(e.website)}" target="_blank" rel="nofollow ugc noopener noreferrer">${esc(e.name)} ↗</a>`:esc(e.name)}</b><time class="mut">${ago(e.createdAt)}</time></div><p class="mut">${esc(e.message)}</p></div></li>`).join('');
 }
 fetch('/api/guestbook').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{entries=d.entries;render()}).catch(()=>$('note').textContent='Could not load messages.');
 form.message.oninput=()=>$('left').textContent=280-form.message.value.length;
@@ -80,7 +106,7 @@ form.onsubmit=async e=>{
     const r=await fetch('/api/guestbook',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
     const d=await r.json();if(!d.entry)throw new Error(d.error);
     entries.unshift(d.entry);render();form.reset();$('left').textContent=280;
-    s.style.color='var(--brand)';s.textContent='✓ Signed. Thanks for stopping by!';
+    s.style.color='var(--red)';s.textContent='♡ signed! reze noticed you';
   }catch(err){s.style.color='var(--err)';s.textContent=err.message||'Could not sign the guestbook.'}
   finally{$('send').disabled=false}
 };
