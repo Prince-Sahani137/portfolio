@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook — Prince Sahani</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0a;--fg:#e8ece8;--mut:#98a098;--brand:#19d99b;--line:#ffffff26;--strong:#ffffff9e;--err:#ff6568}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:12px/1.6 'JetBrains Mono',monospace}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--brand)}
+header{display:flex;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--line);font-weight:700}
+main{max-width:1100px;margin:auto;padding:40px 24px;display:flex;flex-direction:column;gap:24px}
+h1{font:700 34px 'Space Grotesk',monospace}h2{font-size:14px}
+.mut{color:var(--mut)}.br{color:var(--brand)}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--strong);padding:20px}
+form{display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+input,textarea,button{font:inherit;color:inherit;background:none;border:1px solid var(--strong);padding:8px 12px;outline:0}
+input:focus,textarea:focus{border-color:var(--brand)}textarea{resize:none}
+button{cursor:pointer;padding:10px}button:hover{border-color:var(--brand);color:var(--brand)}button:disabled{opacity:.4;pointer-events:none}
+.hp{position:absolute;left:-9999px}
+ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+li{display:flex;gap:12px;border:1px solid var(--line);padding:12px}
+li>div{flex:1;min-width:0}li p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+li svg{width:40px;height:40px;flex:none;border:1px solid var(--strong);background:#171a17}
+</style>
+</head>
+<body>
+<header><a href="/">[ Prince Sahani ]</a><a href="/">[ home ]</a></header>
+<main>
+  <div><h1>[ Guestbook ]</h1><p class="mut">Leave a message, say hi!</p></div>
+  <div class="grid">
+    <form class="box" id="form">
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label><span>Name <b class="br">*</b></span><input name="name" required maxlength="40" placeholder="Your name..."></label>
+      <label><span>Website <span class="mut">(optional)</span></span><input name="website" type="url" maxlength="200" placeholder="https://..."></label>
+      <label><span class="row"><span>Message <b class="br">*</b></span><span class="mut" id="left">280</span></span><textarea name="message" required maxlength="280" rows="4" placeholder="Write something nice..."></textarea></label>
+      <button id="send">[ Submit Message → ]</button>
+      <p id="status" role="status"></p>
+    </form>
+    <section class="box">
+      <div class="row" style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px"><h2>Messages</h2><span class="mut" id="count"></span></div>
+      <p class="mut" id="note">Loading messages…</p>
+      <ul id="list"></ul>
+    </section>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id),form=$('form');
+let entries=[];
+function icon(name){
+  let h=2166136261;for(const c of name.toLowerCase()){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h>>>=0;
+  let r='';for(let y=0;y<5;y++)for(let x=0;x<5;x++)if((h>>(y*3+(x<3?x:4-x)))&1)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="hsl(${h%360} 70% 55%)"/>`;
+  return `<svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+function ago(v){
+  const m=Math.floor(Math.max(0,Date.now()-new Date(v))/60000);
+  if(m<1)return'just now';if(m<60)return m+' min ago';
+  const h=Math.floor(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');
+  const d=Math.floor(h/24);if(d<30)return d+(d===1?' day ago':' days ago');
+  return new Date(v).toLocaleDateString('en-US',{month:'short',year:'numeric'});
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function render(){
+  $('count').textContent=`( ${entries.length} )`;
+  $('note').textContent=entries.length?'':'No messages yet. Be the first to sign it.';
+  $('list').innerHTML=entries.map(e=>`<li>${icon(e.name)}<div><div class="row"><b>${/^https?:/i.test(e.website||'')?`<a href="${esc(e.website)}" target="_blank" rel="nofollow ugc noopener noreferrer">${esc(e.name)} ↗</a>`:esc(e.name)}</b><time class="mut">[ ${ago(e.createdAt)} ]</time></div><p class="mut">${esc(e.message)}</p></div></li>`).join('');
+}
+fetch('/api/guestbook').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{entries=d.entries;render()}).catch(()=>$('note').textContent='Could not load messages.');
+form.message.oninput=()=>$('left').textContent=280-form.message.value.length;
+form.message.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();form.requestSubmit()}};
+form.onsubmit=async e=>{
+  e.preventDefault();const s=$('status');s.textContent='';$('send').disabled=true;
+  try{
+    const r=await fetch('/api/guestbook',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    const d=await r.json();if(!d.entry)throw new Error(d.error);
+    entries.unshift(d.entry);render();form.reset();$('left').textContent=280;
+    s.style.color='var(--brand)';s.textContent='✓ Signed. Thanks for stopping by!';
+  }catch(err){s.style.color='var(--err)';s.textContent=err.message||'Could not sign the guestbook.'}
+  finally{$('send').disabled=false}
+};
+</script>
+</body>
+</html>
