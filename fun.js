@@ -41,3 +41,24 @@
     foot.appendChild(c);
   }).catch(() => {});
 })();
+
+/* recent notes beside the guestbook link */
+(() => {
+  const host = document.querySelector('.scene--guest .end__inner');
+  if (!host) return;
+  const side = document.createElement('aside');
+  side.className = 'guest-side';
+  side.innerHTML = '<figure><img src="/assets/img/gb-shift.webp" alt="Reze in a fast food cap" loading="lazy">your note goes here ↓</figure>';
+  host.insertBefore(side, host.querySelector('.end__footer'));
+  fetch('/api/guestbook').then(r => r.json()).then(d => {
+    for (const e of d.entries.slice(0, 2)) {
+      const note = document.createElement('a');
+      note.className = 'guest-note';
+      note.href = '/guestbook';
+      const name = document.createElement('b');
+      name.textContent = e.name;
+      note.append(name, e.message.length > 90 ? e.message.slice(0, 90) + '…' : e.message);
+      side.appendChild(note);
+    }
+  }).catch(() => {});
+})();

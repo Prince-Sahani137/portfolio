@@ -1026,3 +1026,16 @@ html.reduced .work__nav, html.reduced .work__hint { display: none; }
 @media (max-width: 820px) { .intro__hint { left: 0 !important; right: 0; justify-content: center; translate: 0 0 !important; } }
 
 .joke { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.25em; color: #a4301f; }
+
+/* guestbook: fill the right side */
+.scene--guest .joke { color: #ff9a86; }
+.guest-side { margin-top: 36px; width: min(440px, 100%); }
+.guest-side figure { width: 190px; margin: 0 auto 22px; padding: 10px 10px 6px; background: #fffaf0; color: #33211a; rotate: 4deg; text-align: center; font: 700 21px/1.2 Caveat, cursive; }
+.guest-side img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.guest-note { display: block; background: #fffaf0; color: #33211a; padding: 12px 16px; margin-bottom: 12px; rotate: -1deg; font: 14px/1.5 Manrope, sans-serif; overflow-wrap: anywhere; }
+.guest-note:nth-of-type(even) { rotate: 1deg; }
+.guest-note b { display: block; color: #a4301f; font: 700 20px/1.2 Caveat, cursive; }
+@media (min-width: 1000px) {
+  .scene--guest .end__inner { position: relative; }
+  .guest-side { position: absolute; right: 4vw; top: clamp(80px, 12vh, 150px); margin: 0; width: min(36vw, 440px); }
+}
