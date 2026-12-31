@@ -62,3 +62,18 @@
     }
   }).catch(() => {});
 })();
+
+/* cinematic entrance + petals */
+(() => {
+  const scene = document.querySelector('.scene--guest');
+  if (!scene) return;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) scene.classList.add('lit'); }, { threshold: 0.2 }).observe(scene);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('i');
+    p.className = 'petal';
+    p.setAttribute('aria-hidden', 'true');
+    p.style.cssText = `left:${10 + Math.random() * 95}%;animation-duration:${9 + Math.random() * 9}s;animation-delay:-${Math.random() * 18}s`;
+    scene.appendChild(p);
+  }
+})();
