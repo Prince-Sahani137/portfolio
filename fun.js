@@ -48,7 +48,7 @@
   if (!host) return;
   const side = document.createElement('aside');
   side.className = 'guest-side';
-  side.innerHTML = '<figure><video src="/assets/video/hamburger.mp4" aria-label="Reze hamburger and soda meme, tap for sound" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;cursor:pointer"></video>tap for sound 🍔</figure><p class="joke" style="text-align:center;margin:0 0 18px">sign the guestbook for a free hamburger :3 🍔<br><small>(hamburger is imaginary. i ate that too.)</small></p>';
+  side.innerHTML = '<figure><video src="/assets/video/hamburger.mp4" aria-label="Reze hamburger and soda meme, tap to play" loop playsinline preload="none" poster="/assets/img/hamburger-poster.jpg" style="display:block;width:100%;cursor:pointer"></video>tap to play 🍔</figure><p class="joke" style="text-align:center;margin:0 0 18px">sign the guestbook for a free hamburger :3 🍔<br><small>(hamburger is imaginary. i ate that too.)</small></p>';
   host.insertBefore(side, host.querySelector('.end__footer'));
   const best = document.createElement('div');
   side.querySelector('.joke').after(best);
@@ -63,8 +63,8 @@
     best.appendChild(card);
   }).catch(() => {});
   const clip = side.querySelector('video');
-  clip.muted = true;
-  clip.addEventListener('click', () => { clip.muted = !clip.muted; clip.play(); });
+  clip.addEventListener('click', () => { if (clip.paused) clip.play(); else clip.pause(); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) clip.pause(); }).observe(clip);
   fetch('/api/guestbook').then(r => r.json()).then(d => {
     for (const e of d.entries.slice(0, 2)) {
       const note = document.createElement('a');
