@@ -52,7 +52,8 @@
   host.insertBefore(side, host.querySelector('.end__footer'));
   const best = document.createElement('div');
   side.querySelector('.joke').after(best);
-  fetch('/api/star').then(r => r.json()).then(({ top }) => {
+  const starred = fetch('/api/star').then(r => r.json()).then(d => d.top).catch(() => null);
+  starred.then(top => {
     if (!top) return;
     const card = document.createElement('a');
     card.className = 'guest-note';
@@ -61,12 +62,12 @@
     name.textContent = `★ ${top.stars} most starred · ${top.name}`;
     card.append(name, top.message.length > 120 ? top.message.slice(0, 120) + '…' : top.message);
     best.appendChild(card);
-  }).catch(() => {});
+  });
   const clip = side.querySelector('video');
   clip.addEventListener('click', () => { if (clip.paused) clip.play(); else clip.pause(); });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) clip.pause(); }).observe(clip);
-  fetch('/api/guestbook').then(r => r.json()).then(d => {
-    for (const e of d.entries.slice(0, 2)) {
+  Promise.all([fetch('/api/guestbook').then(r => r.json()), starred]).then(([d, top]) => {
+    for (const e of d.entries.filter(x => x.id !== top?.id).slice(0, 2)) {
       const note = document.createElement('a');
       note.className = 'guest-note';
       note.href = '/guestbook';
