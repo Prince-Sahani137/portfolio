@@ -48,7 +48,7 @@
   if (!host) return;
   const side = document.createElement('aside');
   side.className = 'guest-side';
-  side.innerHTML = '<figure><video src="/assets/video/hamburger.mp4" aria-label="Reze hamburger and soda meme, tap for sound" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;cursor:pointer"></video>tap for sound 🍔</figure>';
+  side.innerHTML = '<figure><video src="/assets/video/hamburger.mp4" aria-label="Reze hamburger and soda meme, tap for sound" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;cursor:pointer"></video>tap for sound 🍔</figure><p class="joke" style="text-align:center;margin:0 0 18px">sign the guestbook for a free hamburger :3 🍔<br><small>(hamburger is imaginary. i ate that too.)</small></p>';
   host.insertBefore(side, host.querySelector('.end__footer'));
   const clip = side.querySelector('video');
   clip.muted = true;
