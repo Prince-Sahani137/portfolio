@@ -42,6 +42,7 @@ time{font:700 18px Caveat,cursive;color:var(--red)}
 .side img{width:130px}
 .peek{max-width:100%;display:block;width:min(260px,70%);margin:36px auto 0;border-radius:18px;rotate:-2deg}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.star{font:700 13px Manrope,sans-serif;background:none;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:2px 12px;margin-top:8px;rotate:none}.star:hover{background:#ffe9a8;color:var(--ink)}.star.on{background:#ffd45c;opacity:1}
 </style>
 </head>
 <body>
@@ -92,10 +93,17 @@ function ago(v){
   return new Date(v).toLocaleDateString('en-US',{month:'short',year:'numeric'});
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let stars={};
+fetch('/api/star').then(r=>r.json()).then(d=>{stars=d.counts||{};if(entries.length)render()}).catch(()=>{});
+$('list').addEventListener('click',async ev=>{
+  const b=ev.target.closest('.star');if(!b)return;b.disabled=true;
+  try{const r=await fetch('/api/star',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id})});const d=await r.json();if(!r.ok)throw 0;stars[b.dataset.id]=d.stars;b.textContent='★ '+d.stars;b.classList.add('on')}
+  catch{b.disabled=false}
+});
 function render(){
   $('count').textContent=`( ${entries.length} )`;
   $('note').textContent=entries.length?'':'empty... be the first, pls 🥺';
-  $('list').innerHTML=entries.map(e=>`<li>${icon(e.name)}<div><div class="row"><b>${/^https?:/i.test(e.website||'')?`<a href="${esc(e.website)}" target="_blank" rel="nofollow ugc noopener noreferrer">${esc(e.name)} ↗</a>`:esc(e.name)}</b><time class="mut">${ago(e.createdAt)}</time></div><p class="mut">${esc(e.message)}</p></div></li>`).join('');
+  $('list').innerHTML=entries.map(e=>`<li>${icon(e.name)}<div><div class="row"><b>${/^https?:/i.test(e.website||'')?`<a href="${esc(e.website)}" target="_blank" rel="nofollow ugc noopener noreferrer">${esc(e.name)} ↗</a>`:esc(e.name)}</b><time class="mut">${ago(e.createdAt)}</time></div><p class="mut">${esc(e.message)}</p><button type="button" class="star" data-id="${esc(e.id)}" aria-label="Star this note">★ ${stars[e.id]||0}</button></div></li>`).join('');
 }
 fetch('/api/guestbook').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{entries=d.entries;render()}).catch(()=>$('note').textContent='Could not load messages.');
 form.message.oninput=()=>$('left').textContent=280-form.message.value.length;

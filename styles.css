@@ -1064,3 +1064,7 @@ html.reduced .work__nav, html.reduced .work__hint { display: none; }
 
 /* smoother scrolling: no per-frame blur, which is costly to repaint */
 [data-rv], .kinetic .wi { filter: none !important; }
+
+/* lighter project slides: blur and glass are costly to repaint while moving */
+.proj { filter: none !important; will-change: transform, opacity; }
+.proj__card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

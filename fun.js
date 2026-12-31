@@ -50,6 +50,18 @@
   side.className = 'guest-side';
   side.innerHTML = '<figure><video src="/assets/video/hamburger.mp4" aria-label="Reze hamburger and soda meme, tap for sound" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;cursor:pointer"></video>tap for sound 🍔</figure><p class="joke" style="text-align:center;margin:0 0 18px">sign the guestbook for a free hamburger :3 🍔<br><small>(hamburger is imaginary. i ate that too.)</small></p>';
   host.insertBefore(side, host.querySelector('.end__footer'));
+  const best = document.createElement('div');
+  side.querySelector('.joke').after(best);
+  fetch('/api/star').then(r => r.json()).then(({ top }) => {
+    if (!top) return;
+    const card = document.createElement('a');
+    card.className = 'guest-note';
+    card.href = '/guestbook';
+    const name = document.createElement('b');
+    name.textContent = `★ ${top.stars} most starred · ${top.name}`;
+    card.append(name, top.message.length > 120 ? top.message.slice(0, 120) + '…' : top.message);
+    best.appendChild(card);
+  }).catch(() => {});
   const clip = side.querySelector('video');
   clip.muted = true;
   clip.addEventListener('click', () => { clip.muted = !clip.muted; clip.play(); });
