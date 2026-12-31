@@ -1061,3 +1061,6 @@ html.reduced .work__nav, html.reduced .work__hint { display: none; }
 .intro__peek:hover { translate: 12% 0; }
 @keyframes peek { from { translate: 105% 0; rotate: 30deg; } }
 @media (prefers-reduced-motion: reduce) { .intro__peek { animation: none; } }
+
+/* smoother scrolling: no per-frame blur, which is costly to repaint */
+[data-rv], .kinetic .wi { filter: none !important; }

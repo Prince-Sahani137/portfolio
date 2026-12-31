@@ -227,13 +227,18 @@
   }, { passive: true });
 
   /* ── main loop ───────────────────────────────────────────────────── */
-  function frame() {
+  let lastT = 0;
+  function frame(now = performance.now()) {
     requestAnimationFrame(frame);
+    const dt = lastT ? Math.min(now - lastT, 50) : 16.7;
+    lastT = now;
+    /* same glide on 60, 90, 120 or 144 Hz screens */
+    const ease = 1 - Math.pow(1 - 0.09, dt / 16.7);
     const vhNow = innerHeight;
 
     if (!reduced) {
       if (Math.abs(targetY - currentY) > 0.1) {
-        currentY = lerp(currentY, targetY, 0.115);
+        currentY = lerp(currentY, targetY, ease);
         if (Math.abs(targetY - currentY) < 0.35) currentY = targetY;
         window.scrollTo(0, currentY);
       } else if (Math.abs(scrollY - currentY) > 2) {
