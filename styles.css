@@ -1056,8 +1056,8 @@ html.reduced .work__nav, html.reduced .work__hint { display: none; }
 }
 @keyframes petal { to { transform: translate(-14vw, 110vh) rotate(540deg); } }
 
-/* peeking in from the left */
-.intro__peek { position: absolute; left: 0; bottom: -5%; z-index: 3; width: clamp(150px, 27vw, 420px); translate: -24% 0; rotate: 24deg; filter: drop-shadow(0 12px 28px #0008); transition: translate .4s; animation: peek 1.1s 1.2s cubic-bezier(.3,1.5,.5,1) backwards; }
-.intro__peek:hover { translate: -12% 0; }
-@keyframes peek { from { translate: -105% 0; rotate: -30deg; } }
+/* peeking in from the right */
+.intro__peek { position: absolute; right: 0; bottom: -5%; z-index: 3; width: clamp(150px, 27vw, 420px); translate: 24% 0; rotate: -24deg; filter: drop-shadow(0 12px 28px #0008); transition: translate .4s; animation: peek 1.1s 1.2s cubic-bezier(.3,1.5,.5,1) backwards; }
+.intro__peek:hover { translate: 12% 0; }
+@keyframes peek { from { translate: 105% 0; rotate: 30deg; } }
 @media (prefers-reduced-motion: reduce) { .intro__peek { animation: none; } }
