@@ -48,8 +48,11 @@
   if (!host) return;
   const side = document.createElement('aside');
   side.className = 'guest-side';
-  side.innerHTML = '<figure><img src="/assets/img/gb-shift.webp" alt="Reze in a fast food cap" loading="lazy">your note goes here ↓</figure>';
+  side.innerHTML = '<figure><video src="/assets/video/hamburger.mp4" aria-label="Reze hamburger and soda meme, tap for sound" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;cursor:pointer"></video>tap for sound 🍔</figure>';
   host.insertBefore(side, host.querySelector('.end__footer'));
+  const clip = side.querySelector('video');
+  clip.muted = true;
+  clip.addEventListener('click', () => { clip.muted = !clip.muted; clip.play(); });
   fetch('/api/guestbook').then(r => r.json()).then(d => {
     for (const e of d.entries.slice(0, 2)) {
       const note = document.createElement('a');
