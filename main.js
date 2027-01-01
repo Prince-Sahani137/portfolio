@@ -403,3 +403,28 @@ document.querySelectorAll('[data-slide]').forEach(btn => btn.addEventListener('c
   const strip = btn.closest('section').querySelector('.strip');
   strip.scrollBy({ left: btn.dataset.slide * strip.clientWidth * 0.8, behavior: 'smooth' });
 }));
+
+/* wheel over the pictures moves the pictures; anywhere else moves the page */
+document.querySelectorAll('.strip').forEach(strip => {
+  let target = 0, running = false;
+  const step = () => {
+    const d = target - strip.scrollLeft;
+    const before = strip.scrollLeft;
+    strip.scrollLeft += Math.abs(d) < 2 ? d : d * 0.18 + Math.sign(d);
+    if (Math.abs(d) >= 2 && strip.scrollLeft !== before) return requestAnimationFrame(step);
+    running = false;
+  };
+  strip.addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const max = strip.scrollWidth - strip.clientWidth;
+    const from = running ? target : strip.scrollLeft;
+    /* at either end, hand the wheel back to the page so nobody gets stuck */
+    if (max <= 0 || (e.deltaY > 0 && from >= max - 2) || (e.deltaY < 0 && from <= 2)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dy = e.deltaMode === 1 ? e.deltaY * 34 : e.deltaY;
+    target = Math.max(0, Math.min(max, from + dy));
+    strip.style.scrollSnapType = 'none';
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }, { passive: false });
+});
