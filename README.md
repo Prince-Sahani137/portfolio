@@ -2,6 +2,10 @@
 
 Source code for my personal portfolio at [princesahani.site](https://princesahani.site) — an interactive, scroll-driven site about my work, stack and projects.
 
+![Opening screen of princesahani.site: “Hey, you.” over anime art](docs/screenshot.jpg)
+
+Plain HTML, CSS and JavaScript on Cloudflare Pages, with D1 for the guestbook. Built with some AI help. There’s a fake cookie popup, and typing `reze` does something.
+
 ## What's here
 
 | Path | Purpose |
