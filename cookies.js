@@ -53,3 +53,8 @@
     foot.appendChild(b);
   }
 })();
+(() => {
+  const s = document.createElement('style');
+  s.textContent = '@media (max-width:600px){body #ck{padding:10px 12px;gap:8px;font-size:12px}body #ck b{font-size:13px}body #ck div{display:grid;grid-template-columns:1fr 1fr;width:100%}body #ck button,body #ck a{font-size:11px;padding:7px 8px;text-align:center}}';
+  document.head.appendChild(s);
+})();
