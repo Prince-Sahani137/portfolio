@@ -1079,3 +1079,6 @@ html.reduced .work__nav, html.reduced .work__hint { display: none; }
 /* phone fixes */
 .scene--contact .joke, .scene--end .joke { color: #ff9a86; }
 @media (max-width: 600px) { .intro__peek { width: 112px; bottom: 24%; } }
+
+/* "Hey, you." stays solid and scrolls away with its picture */
+.intro__oh { position: absolute; opacity: 1; transform: none; filter: none; will-change: auto; }
