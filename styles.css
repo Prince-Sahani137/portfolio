@@ -141,7 +141,7 @@ body.is-loading .chapter { opacity: 0; }
 
 main { position: relative; }
 .scene { position: relative; }
-.scene[data-pin] { height: var(--len, 200vh); }
+.scene[data-pin] { height: var(--len, 150vh); }
 
 .pin {
   position: sticky; top: 0; height: 100vh; height: 100svh;

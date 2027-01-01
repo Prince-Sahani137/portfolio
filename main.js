@@ -170,7 +170,7 @@
   let lastY = scrollY;
   const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
 
-  const canSmooth = () => !reduced;
+  const canSmooth = () => false; /* use the browser's own scrolling */
   addEventListener('wheel', e => {
     if (!canSmooth() || e.ctrlKey) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* let sideways swipes reach the slides */
@@ -183,12 +183,12 @@
   }, { passive: false });
 
   addEventListener('scroll', () => {
-    if (Math.abs(scrollY - currentY) > 2) { currentY = targetY = scrollY; }
+    currentY = targetY = scrollY;
   }, { passive: true });
 
   const scrollToDoc = y => {
     y = clamp(y, 0, maxScroll());
-    if (!canSmooth() || (flowMode && matchMedia('(pointer: coarse)').matches)) window.scrollTo({ top: y, behavior: 'auto' });
+    if (!canSmooth() || (flowMode && matchMedia('(pointer: coarse)').matches)) window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
     else targetY = y;
   };
 
