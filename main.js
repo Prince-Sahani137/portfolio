@@ -170,7 +170,7 @@
   let lastY = scrollY;
   const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
 
-  const canSmooth = () => false; /* use the browser's own scrolling */
+  const canSmooth = () => !reduced;
   addEventListener('wheel', e => {
     if (!canSmooth() || e.ctrlKey) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* let sideways swipes reach the slides */
@@ -179,16 +179,16 @@
     let dy = e.deltaY;
     if (e.deltaMode === 1) dy *= 34;
     else if (e.deltaMode === 2) dy *= innerHeight;
-    targetY = clamp(targetY + dy, 0, maxScroll());
+    targetY = clamp(targetY + dy * 0.8, 0, maxScroll()); /* gentler step per notch */
   }, { passive: false });
 
   addEventListener('scroll', () => {
-    currentY = targetY = scrollY;
+    if (Math.abs(scrollY - currentY) > 2) { currentY = targetY = scrollY; }
   }, { passive: true });
 
   const scrollToDoc = y => {
     y = clamp(y, 0, maxScroll());
-    if (!canSmooth() || (flowMode && matchMedia('(pointer: coarse)').matches)) window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+    if (!canSmooth() || (flowMode && matchMedia('(pointer: coarse)').matches)) window.scrollTo({ top: y, behavior: 'auto' });
     else targetY = y;
   };
 
@@ -233,7 +233,7 @@
     const dt = lastT ? Math.min(now - lastT, 50) : 16.7;
     lastT = now;
     /* same glide on 60, 90, 120 or 144 Hz screens */
-    const ease = 1 - Math.pow(1 - 0.09, dt / 16.7);
+    const ease = 1 - Math.pow(1 - 0.11, dt / 16.7);
     const vhNow = innerHeight;
 
     if (!reduced) {
